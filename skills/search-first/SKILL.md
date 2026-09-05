@@ -1,6 +1,6 @@
 ---
 name: search-first
-description: Use before writing custom code or a research workflow when a maintained library, tool, skill, or proven pattern may already exist. Searches repositories, package registries, documentation, GitHub, and academic evidence, then compares adopting, extending, composing, or building.
+description: Use before writing custom code or a research workflow when a maintained library, tool, skill, or proven pattern may already exist. Start with local reuse and targeted evidence; broaden to external research for new dependencies, new mechanisms, or uncertain external facts.
 license: MIT
 ---
 
@@ -20,18 +20,18 @@ Use this skill when:
 
 ```
 ┌─────────────────────────────────────────────┐
-│  0. TOOL AVAILABILITY PREFLIGHT             │
-│     Check search channels before relying on │
-│     them; report skipped channels honestly   │
+│  0. NEED + LOCAL REUSE GATE                 │
+│     Inspect approved local implementations  │
+│     and results before external searching    │
 ├─────────────────────────────────────────────┤
-│  1. NEED ANALYSIS                           │
-│     Define what functionality is needed      │
-│     Identify language/framework constraints  │
+│  1. RESEARCH DECISION                       │
+│     Decide whether reuse, targeted lookup,   │
+│     or broader research is actually needed   │
 ├─────────────────────────────────────────────┤
-│  2. PARALLEL SEARCH (researcher agent)      │
+│  2. TARGETED SEARCH (only when warranted)   │
 │     ┌──────────┐ ┌──────────┐ ┌──────────┐  │
-│     │  npm /   │ │  MCP /   │ │  GitHub / │  │
-│     │  PyPI    │ │  Skills  │ │  Web      │  │
+│     │ Registry │ │  Tools / │ │  GitHub / │  │
+│     │  / docs  │ │  skills  │ │  evidence │  │
 │     └──────────┘ └──────────┘ └──────────┘  │
 ├─────────────────────────────────────────────┤
 │  3. EVALUATE                                │
@@ -45,8 +45,8 @@ Use this skill when:
 │     └─────────┘  └──────────┘  └─────────┘  │
 ├─────────────────────────────────────────────┤
 │  5. IMPLEMENT                               │
-│     Install package / Configure MCP /       │
-│     Write minimal custom code               │
+│     Reuse approved solution or write the    │
+│     smallest justified custom code           │
 └─────────────────────────────────────────────┘
 ```
 
@@ -54,10 +54,33 @@ Use this skill when:
 
 | Signal | Action |
 |--------|--------|
-| Exact match, well-maintained, MIT/Apache | **Adopt** — install and use directly |
-| Partial match, good foundation | **Extend** — install + write thin wrapper |
+| Approved local implementation or result | **Reuse or repair** — no broad fresh search required |
+| Specific local gap or uncertainty | **Targeted lookup** — search only for that issue |
+| New dependency, new mechanism, or uncertain external fact | **Research** — compare evidence before deciding |
+| Exact match, well-maintained, MIT/Apache | **Adopt** — use directly when available or within authorized implementation scope |
+| Partial match, good foundation | **Extend** — add a thin wrapper within authorized implementation scope |
 | Multiple weak matches | **Compose** — combine 2-3 small packages |
 | Nothing suitable found | **Build** — write custom, but informed by research |
+
+## Research Gate
+
+Start with the repository and approved local catalog. Inspect existing modules,
+tests, lockfiles, configured tools or skills, prior results, and known patterns
+before searching externally. If an approved implementation or result already
+meets the need, reuse it. For a known defect or result gap, repair or fill it
+and use a targeted lookup only when a specific external fact or compatibility
+question remains; do not force a broad external search or launch the full
+researcher workflow for every fix.
+
+Broader research is warranted when selecting a new dependency, introducing a
+new mechanism or architecture, or relying on external facts that may be
+uncertain or changed. Delegate only a bounded, independent search that would
+materially improve the decision. For search-only or advisory work, do not turn a
+recommendation into an automatic package install, configuration change,
+publication, message, or other external mutation. For an implementation request,
+ordinary project-scoped dependency installation and configuration are allowed
+within the existing task authority and budget; ask before global or system
+changes, new external effects, or scope or cost expansion.
 
 ## How to Use
 
@@ -83,7 +106,8 @@ CV/ML work; include CoRL, ICRA, IROS, AAAI, IJCAI, T-ITS, and RA-L only when
 the user topic justifies autonomous-driving, robotics, or collaborative
 perception coverage.
 
-Use the evidence result to decide `Adopt`, `Extend`, `Compose`, or `Build`.
+Use the evidence result to decide `Adopt`, `Extend`, `Compose`, or `Build` only
+when the Research Gate calls for external evidence.
 Do not claim literature coverage when the research-evidence tool or source
 channel was unavailable.
 
@@ -91,15 +115,24 @@ channel was unavailable.
 
 Before writing a utility or adding functionality, mentally run through:
 
-0. Does this already exist in the repo? → `rg` through relevant modules/tests first
-1. Is this a common problem? → Search npm/PyPI
-2. Is there an MCP or connected tool for this? → Inspect the available tool list and relevant configuration
-3. Is there a skill for this? → Inspect the active harness's available skills or configured skill root
-4. Is there a GitHub implementation/template? → Run GitHub code search for maintained OSS before writing net-new code
+0. Is there an approved implementation or result locally? → Inspect relevant
+   modules, tests, configs, and outputs first; reuse or repair it.
+1. Is there a specific gap or uncertainty? → Run a targeted lookup only if it
+   would change the decision.
+2. Is a new dependency or mechanism, or an uncertain external fact involved? →
+   Research the relevant registries, docs, or evidence.
+3. Is there an MCP or connected tool for this? → Inspect the active tool list and
+   relevant configuration when research is warranted.
+4. Is there a skill for this? → Inspect the active harness's skill catalog.
+5. Is there a GitHub implementation/template? → Search maintained OSS when the
+   Research Gate calls for it before writing net-new code.
 
 ### Full Mode (agent)
 
-For non-trivial functionality, launch the researcher agent:
+For non-trivial functionality that passes the Research Gate, launch the
+researcher agent only when a bounded, independent search would materially help.
+Do not launch the full researcher workflow for routine fixes, result fills, or
+known local reuse.
 
 ```
 Agent(subagent_type="general-purpose", prompt="
@@ -107,13 +140,14 @@ Agent(subagent_type="general-purpose", prompt="
   Language/framework: [LANG]
   Constraints: [ANY]
 
-  Search: npm/PyPI, connected tools, agent skills, GitHub
-  Return: Structured comparison with recommendation
+  Search: relevant package registries, connected tools, agent skills/catalog,
+  GitHub, official docs, or academic evidence
+  Return: A bounded comparison with recommendation and evidence gaps
 ")
 ```
 
 Use the current agent or subagent tool exposed by the active harness. If no
-delegation tool is available, run the same search channels directly.
+delegation tool is available, run the same bounded search channels directly.
 
 ## Search Shortcuts by Category
 
@@ -140,19 +174,20 @@ delegation tool is available, run the same search channels directly.
 ## Integration Points
 
 ### With planner agent
-The planner should invoke researcher before Phase 1 (Architecture Review):
+The planner should invoke researcher before Phase 1 (Architecture Review) when
+the Research Gate calls for external research:
 - Researcher identifies available tools
 - Planner incorporates them into the implementation plan
 - Avoids "reinventing the wheel" in the plan
 
 ### With architect agent
-The architect should consult researcher for:
+The architect should consult researcher, when warranted, for:
 - Technology stack decisions
 - Integration pattern discovery
 - Existing reference architectures
 
 ### With iterative-retrieval skill
-Combine for progressive discovery:
+When broader research is warranted, combine for progressive discovery:
 - Cycle 1: Broad search (npm, PyPI, MCP)
 - Cycle 2: Evaluate top candidates in detail
 - Cycle 3: Test compatibility with project constraints
@@ -164,7 +199,8 @@ Combine for progressive discovery:
 Need: Check markdown files for broken links
 Search: npm "markdown dead link checker"
 Found: textlint-rule-no-dead-link (score: 9/10)
-Action: ADOPT — npm install textlint-rule-no-dead-link
+Action: ADOPT — recommend textlint-rule-no-dead-link; install it within an
+authorized project implementation
 Result: Zero custom code, battle-tested solution
 ```
 
@@ -173,7 +209,8 @@ Result: Zero custom code, battle-tested solution
 Need: Resilient HTTP client with retries and timeout handling
 Search: npm "http client retry", PyPI "httpx retry"
 Found: got (Node) with retry plugin, httpx (Python) with built-in retry
-Action: ADOPT — use got/httpx directly with retry config
+Action: ADOPT — recommend got/httpx directly with retry config; apply it within
+an authorized project implementation
 Result: Zero custom code, production-proven libraries
 ```
 
@@ -182,7 +219,8 @@ Result: Zero custom code, production-proven libraries
 Need: Validate project config files against a schema
 Search: npm "config linter schema", "json schema validator cli"
 Found: ajv-cli (score: 8/10)
-Action: ADOPT + EXTEND — install ajv-cli, write project-specific schema
+Action: ADOPT + EXTEND — recommend ajv-cli; use it within an authorized project
+implementation, then write a project-specific schema
 Result: 1 package + 1 schema file, no custom validation logic
 ```
 
@@ -193,3 +231,9 @@ Result: 1 package + 1 schema file, no custom validation logic
 - **Silent skipping**: Reporting "nothing found" when a search channel was unavailable
 - **Over-customizing**: Wrapping a library so heavily it loses its benefits
 - **Dependency bloat**: Installing a massive package for one small feature
+- **Forced discovery**: Running broad external search or the full researcher for a
+  routine local fix or result fill
+- **Unbounded delegation**: Sending vague research tasks without an independent,
+  decision-relevant deliverable
+- **Unauthorized mutation**: Installing, configuring, publishing, or sending
+  anything merely because a recommendation was made

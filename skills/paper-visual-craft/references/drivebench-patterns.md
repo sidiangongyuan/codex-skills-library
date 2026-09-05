@@ -26,8 +26,12 @@ Use DriveBench as a design reference, not an asset source. Borrow layout logic, 
 - Keep captions short but explicit about mark meanings, control definitions, and whether judge scores are secondary.
 - Let the table carry the comparison and let the prose carry the story. DriveBench-style polish works because the reader can scan the conditions, controls, and metric families without reading implementation notes.
 - For unfinished QA or control diagnostics, reserve the DriveBench-style table
-  structure with `--` metric cells, keep internal completion status outside the
-  paper-facing caption, and do not write result language until values are filled.
+  structure with the project's explicit missing-value markers. Preserve pending
+  (`TBD`) versus inapplicable (`N/A`) when the draft schema defines that
+  distinction, or use `--` when specified. Keep internal completion notes out of
+  the paper-facing caption and prose, and do not write result language for unrun
+  values or retain pending notes in a submission. Structural `N/A` may remain
+  when it is inapplicable by definition.
 
 ## Claim Safety
 

@@ -22,10 +22,15 @@
 
 - Compile the paper after LaTeX table edits.
 - Search the log for `Overfull`, undefined references, missing citations, and package/icon errors.
-- Render the affected page and inspect column widths, row highlights, caption spacing, and font size.
+- Render each changed affected page once and inspect column widths, row
+  highlights, caption spacing, font size, clipping, and reference readability.
+  Repeat only if the page changes again or an unresolved visual problem remains;
+  visual inspection is mandatory.
 - Check that every number in the table can be traced to a source artifact.
-- Check unavailable values use `--`, paper-facing captions contain no internal
-  completion status, and no prose claim relies on placeholder cells.
+- Check unavailable values follow the explicit project or venue schema, including
+  distinct pending (`TBD`) and inapplicable (`N/A`) markers when defined, or
+  `--` when specified. Paper-facing captions must contain no internal completion
+  notes, and no prose claim may rely on an unrun result.
 
 ## Common Commands
 

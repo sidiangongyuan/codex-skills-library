@@ -19,6 +19,18 @@ For sentence-level prose polish (word choice, punctuation, terminology consisten
 - The user is rebutting a reviewer comment about section structure, motivation, or framing.
 - The user wants exemplar-based guidance ("how do top papers do X").
 
+## Entry mode and settled decisions
+
+- For a new section or a requested restructuring, use the structural routing below.
+- For an approved draft's result refresh, caption correction, or local clarity fix,
+  reuse its established story and section roles. Inspect only the relevant evidence
+  and connected passages; do not repeat elicitation or a full exemplar search.
+- A new claim or changed evidence boundary warrants a focused structural review,
+  not automatic redesign of every section. Ask only when the unresolved choice
+  materially changes the paper's contribution or the user's requested scope.
+- A missing experiment is a limitation or a draft placeholder, not authorization
+  to train a model. Continue supported writing without inventing missing evidence.
+
 ## Routing
 
 1. Identify which section the user is working on.
@@ -50,7 +62,10 @@ Do not invent generic writing advice. If a rule has no source, it does not belon
 
 ## Post-use feedback loop (meta-rule)
 
-**This skill is a working hypothesis, not a fixed rulebook.** After each real paper application:
+**This skill is a working hypothesis, not a fixed rulebook.** When a real application
+reveals a reusable problem, propose a scoped skill update rather than editing or
+logging private interactions automatically. Apply the following steps only when
+that update is authorized:
 
 1. Record where a recommendation failed, drew justified pushback, or conflicted with venue or paper constraints.
 2. If a rule produced a bad recommendation in context, do not silently follow it next time. Either:
@@ -65,7 +80,9 @@ Signals to watch for:
 - "I don't need to follow this, I'll do Z instead." → the default may be wrong for this user's venue/style.
 - "This feels defensive / redundant / apologetic." → the rule is adding ceremony, not substance.
 
-When in doubt, ask the user to ratify the update before applying it to the skill file.
+Existing explicit approval covers its scoped skill update; do not ask again for
+each sentence. A materially different update or public sync still needs applicable
+authorization. Never publish private interaction logs or paper-specific evidence.
 
 ## Cross-skill handoff
 

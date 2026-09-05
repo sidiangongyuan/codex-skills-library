@@ -24,14 +24,30 @@ references for workflow ideas, not as installed dependencies or copied text.
   via explicit tasks, sanity checks, and controlled execution. Keep Codex main
   session in charge of acceptance.
 - Prefer Academic Research Skills Codex safety rules when execution pressure is
-  high: do not silently modify user code, retry crashed jobs, or overstate
-  statistical meaning.
+  high: do not silently broaden user authorization, retry outside an authorized
+  bounded same-config recovery, or overstate statistical meaning. Within a
+  still-valid user-approved scope,
+  ordinary implementation, local bug fixes, queueing in-scope runs, and
+  evaluation may proceed; new families, datasets, seed policies, and paper-only
+  TODOs remain explicit opt-ins.
 - Prefer Curie/autoresearch only for the research loop and experiment discipline,
   not for their runtime frameworks.
 
+## Local Adapter Rules
+
+The pinned sources provide provenance and workflow ideas; they do not override
+the local experiment-planner contract. For continuations, reuse settled claim,
+baseline, metric, protocol, budget, seed, and literature decisions instead of
+restarting the full exploration checklist. Use impact-based validation with
+reusable compact pass receipts, avoid routine hash gates and endless CPU gates,
+freeze acceptance before outcomes, and distinguish engineering, optimization,
+prototype, and core-construct failures. Diagnostic gates localize evidence but
+are not the whole scientific verdict.
+
 ## Upgrade Rule
 
-When updating this skill from upstream projects, first compare the pinned commit
-against the new upstream state. Update this file with the new commit, summarize
-what changed, and keep the local behavior conservative unless the user approves
-heavier automation.
+When intentionally updating this skill from upstream projects, first compare the
+pinned commit against the new upstream state. A local workflow-policy update
+does not change the upstream pins or claim upstream support. Only change a pin
+when provenance actually changes, summarize what changed, and keep local
+behavior conservative unless the user approves heavier automation.

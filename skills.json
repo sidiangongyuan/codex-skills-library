@@ -136,7 +136,7 @@
       "example_prompt": "$grill-me Stress-test this experiment plan before implementation begins.",
       "tags": ["planning", "interview", "decision-making", "requirements"],
       "requirements": [],
-      "provenance": "third-party-exact",
+      "provenance": "third-party-adapted",
       "source_url": "https://github.com/mattpocock/skills/blob/62f43a18177be6ec82da242e59ffbc490a4c22ea/skills/productivity/grill-me/SKILL.md",
       "source_revision": "62f43a18177be6ec82da242e59ffbc490a4c22ea",
       "license_spdx": "MIT",

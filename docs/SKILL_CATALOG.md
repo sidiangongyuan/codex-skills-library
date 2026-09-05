@@ -74,7 +74,7 @@ Interview a user one decision at a time to stress-test an underspecified plan or
 
 - Tags: `planning`, `interview`, `decision-making`, `requirements`
 - Requirements: none beyond the tools needed for the task
-- Provenance: `third-party-exact`
+- Provenance: `third-party-adapted`
 - Source: [pinned source `62f43a18177b`](https://github.com/mattpocock/skills/blob/62f43a18177be6ec82da242e59ffbc490a4c22ea/skills/productivity/grill-me/SKILL.md)
 - License: `MIT`; see [notice](../NOTICE.md)
 

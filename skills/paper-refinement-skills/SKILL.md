@@ -10,6 +10,13 @@ license: MIT
 
 Use this skill when revising academic papers section by section. Preserve verified technical claims, keep terminology consistent, and adapt tone and density to the target venue.
 
+## Incremental Maintenance
+
+- For a local number, caption, or format fix, reuse the established paper story
+  and table contract. Verify the scoped source and connected text only; do not
+  restart story questioning, re-freeze the contract, run a full literature
+  review, or rerun experiments for cosmetic-only changes.
+
 ## Workflow
 
 1. Read the target sentence, paragraph, and immediate surrounding context before editing.
@@ -26,8 +33,13 @@ Use this skill when revising academic papers section by section. Preserve verifi
    leakage. A consistent table has a matching body, caption, and local
    explanatory paragraph. If a new row is added to a delta-coded or
    reference-coded table, the prose must name the comparison reference and
-   report movement in the same direction as the table cells.
-10. Promote only reusable cross-paper heuristics into this skill. Keep paper-specific conventions outside the skill unless the user explicitly asks for a project-local note.
+   report movement in the same direction as the table cells. Read new numeric
+   values from the project's source summary or artifact, check precision,
+   reference, metric direction, and delta sign, and sync the scoped caption,
+   nearby prose, and cross-references.
+10. Promote only reusable cross-paper heuristics into this skill, and update it
+    or its references only with explicit user authorization. Exclude private
+    project details from the reusable workflow.
 
 ## Core Rules
 
@@ -35,8 +47,11 @@ Use this skill when revising academic papers section by section. Preserve verifi
 - Write manuscript content as the paper's author for reviewers. Insert only
   submission-ready prose, captions, equations, and table text. Keep advice to
   the user outside the manuscript; never insert author-facing instructions,
-  editorial commentary, or internal status labels such as `TODO`, `TBD`, or
-  `pending` into paper-facing text.
+  editorial commentary, or internal status notes into paper-facing prose. If a
+  project explicitly uses `TBD` for pending cells or `N/A` for inapplicable
+  cells, preserve that schema. Never use a marker to support a result claim;
+  resolve pending markers as required for submission, while structural `N/A`
+  may remain.
 - Write for the paper reader, not for the experiment operator. Convert implementation steps, run bookkeeping, and parser mechanics into the smallest protocol statement needed for the claim, then move reproducibility details to appendix notes.
 - Use section-aware disclosure. Main text should include only details that affect the scientific conclusion, fairness, validity, or reader interpretation. Checkpoints, runner names, guard logic, adapters, local paths, download failures, failed attempts, and engineering patches belong in Appendix or internal records by default.
 - Do not sound anxious. Avoid stacking caveats in captions or result prose just because a reviewer might ask. If a detail does not change how the reader should interpret a result, move it out of the main narrative.
@@ -66,7 +81,10 @@ Use this skill when revising academic papers section by section. Preserve verifi
 - Avoid overclaiming, hidden guarantees, and wording that creates easy attack points. Prefer defensible formulations that state what the paper shows, under what setup, and with what scope.
 - Do not fabricate references; if one is missing, use a visible placeholder instead of guessing.
 - When a citation, related-work claim, reviewer-facing claim, or factual support is uncertain, use `$research-evidence` for a non-writing evidence check before strengthening or preserving the claim.
-- Outside experimental sections, avoid adding concrete numbers unless they are already verified or required for correctness.
+- Preserve verified headline numbers outside experimental sections when they
+  support the central claim. Do not add unverified numbers, and do not remove a
+  verified headline result solely because it appears in the abstract,
+  introduction, or conclusion.
 - Maintain symbol consistency and define symbols on first use.
 - De-emphasize repeated secondary claims; keep them where they are needed for setup or reproducibility, not as a paper-wide slogan.
 - Use one canonical name for each concept and metric. Collapse aliases that
@@ -75,9 +93,11 @@ Use this skill when revising academic papers section by section. Preserve verifi
 - Define every non-standard metric before interpreting it. State what is
   measured, over which samples it is aggregated, its unit and direction, and
   the named reference for any delta.
-- For planned but unfinished results, keep the accepted table structure and use
-  `--` in unavailable cells. Remove unsupported result sentences and do not
-  explain the internal completion state in the caption or manuscript prose.
+- For planned but unfinished results, keep the accepted table structure and
+  follow the project's explicit draft schema for unavailable cells. Preserve
+  distinct pending (`TBD`) and inapplicable (`N/A`) markers when defined, or
+  use `--` when specified. Remove unsupported result sentences and internal
+  completion notes; submission-ready text cannot claim unrun results.
 - Do not treat adding numbers to a table as complete writing. First check the
   table contract: whether cells require deltas, reference labels, color
   semantics, confidence intervals, sample counts, or row-group notes. Then make

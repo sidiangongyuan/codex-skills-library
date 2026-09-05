@@ -34,17 +34,21 @@
 - Keep table cells short: `FDE/Cmd/Macro`, `Acc`, `Language/GPT`, `Ego + infra`, `No image`.
 - Move definitions and caveats into the caption or surrounding prose.
 - Avoid sentence-length interpretation cells unless the table is explicitly a diagnostic summary.
-- Use `--` for unknown or intentionally omitted values; do not invent scale numbers for symmetry.
+- Follow the project's explicit missing-value schema for unknown, pending, or
+  inapplicable values. If the schema distinguishes pending (`TBD`) from
+  inapplicable (`N/A`), preserve that distinction; use `--` only when it is the
+  specified marker. Do not invent scale numbers for symmetry.
 - Fit new result rows to the table's existing cell contract. If nearby rows use
   `value + delta`, reference cells, arrows, rank colors, or diagnostic colors,
   the new row must use the same contract or the table must be redesigned. Do not
   add plain metric values to a table whose cells encode comparison against a
   reference.
 - If a planned experiment is accepted as part of the paper structure but the
-  data are not ready, use a polished scaffold table with `--` metric cells. The
-  caption should define the comparison and metrics without exposing internal
-  status such as `TODO`, `TBD`, or `pending`; the prose must not claim results
-  from those rows.
+  data are not ready, use a polished scaffold table with the project's declared
+  missing-value markers. The caption should define the comparison and metrics
+  without exposing internal completion notes; the prose must not claim results
+  from unrun rows, and submission-ready text must not retain unresolved pending
+  status. Structural `N/A` may remain when it is inapplicable by definition.
 - Keep comparison axes intact. If a wide appendix table is designed for
   left-to-right comparison across task groups, models, or controls, prefer one
   coherent table when the user allows shrinking or explicitly permits
@@ -73,7 +77,10 @@
 - Do not use captions to preserve engineering anxiety. Checkpoint status,
   runner names, local paths, failed attempts, and adapter details belong in
   setup notes or Appendix only when they change how the table should be read.
-- Use two visual audit passes for dense colored tables: first verify color meaning against the metric direction, then verify layout, clipping, and caption readability in the rendered PDF.
+- For dense colored tables, inspect the changed rendered page once after final
+  edits, checking color meaning against metric direction together with layout,
+  clipping, and caption readability. Repeat only after another page change or
+  when an issue remains; do not replace visual inspection with source checks.
 
 ## Numeric Consistency
 
@@ -105,4 +112,7 @@
   columns already express the comparison. Complexity must earn space by making a
   relationship materially easier to understand.
 - Compile and check for overfull boxes, clipped cells, broken references, and captions that push tables awkwardly across pages.
-- Render dense colored table pages at least twice after final edits. Check that color blocks align by column, delta text is subordinate, color-word captions are readable, and no cell is ambiguous.
+- Render and inspect each changed dense-table page after final edits. Check that
+  color blocks align by column, delta text is subordinate, color-word captions
+  are readable, and no cell is ambiguous. Repeat only if the page changes again
+  or an unresolved visual problem remains.

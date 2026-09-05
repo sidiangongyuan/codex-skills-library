@@ -9,6 +9,9 @@
 - Before revising, identify the venue, audience, and section role.
 - Before revising, identify the paper's narrative role: dataset/benchmark, method, analysis, or system. A good revision makes that role easier to read; it does not simply preserve the chronology of how experiments were run.
 - Preserve verified claims, citations, equations, and numbers unless the user explicitly asks to change them.
+- Preserve verified headline numbers outside experimental sections when they
+  support the central claim; section placement alone is not a reason to remove
+  them.
 - Prefer claim-driven prose, clear transitions, and concise sentences over component lists and repetitive setup.
 - Write as the author inside the manuscript. A revised paragraph, caption, or
   table note must be ready for reviewers; author instructions and internal work
@@ -27,6 +30,8 @@
 - Remove AI-like filler: generic intensifiers, repetitive transitions, unnecessary hedges, and sentences that sound polished but do not add information.
 - Respect venue- or project-specific constraints when they are provided in the repo or by the user.
 - If a new preference appears to be universally useful across paper polishing tasks, add it to the skill. If it is only specific to one paper, do not add it here.
+- Update this skill or its references only with explicit user authorization.
+  Use generic guidance and exclude private project details.
 
 ## Structural Refinement Heuristics
 
@@ -58,6 +63,10 @@
   names, old abbreviations, runner names, parser tags, internal words such as
   `alias`, and previous table logic unless they are necessary reproducibility
   details in the appropriate section.
+- For incremental number, caption, or format maintenance, reuse the established
+  story and table contract. Do not restart story questioning, re-freeze the
+  contract, run a full literature review, or rerun experiments for
+  cosmetic-only changes; verify the scoped source and connected text instead.
 
 ## Experiments and Tables
 
@@ -67,7 +76,17 @@
 - Keep the reader's comparison path consistent. If a table is meant to be
   scanned horizontally across tasks or controls, the prose and caption should
   preserve that comparison rather than silently reframing it after a layout edit.
-- When an experiment is planned but not yet reported, prefer a clean table scaffold with `--` over ad hoc prose promises. Keep the caption focused on the comparison and metric contract; do not expose internal status such as `TODO`, `TBD`, or `pending`, and do not draw conclusions from placeholders.
+- When an experiment is planned but not yet reported, prefer a clean table
+  scaffold that follows the project's explicit draft schema. Preserve pending
+  (`TBD`) versus inapplicable (`N/A`) when defined, or use `--` when specified.
+  Keep the caption focused on the comparison and metric contract; do not expose
+  internal completion notes, draw conclusions from placeholders, or retain
+  unresolved pending status in submission-ready text; structural `N/A` may
+  remain when it is inapplicable by definition.
+- When adding a numeric value to an existing table, read it from the project's
+  source summary or artifact, then check precision, reference, metric direction,
+  and delta sign. Sync the affected caption, nearby prose, and cross-references
+  in the same scoped edit.
 - Define non-standard metrics at first use with their measured quantity,
   aggregation population, unit, direction, and reference row or condition for
   any delta. If this contract is hard to explain, simplify or remove the metric.
