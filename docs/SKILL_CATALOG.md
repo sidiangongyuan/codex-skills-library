@@ -158,32 +158,18 @@ $app-release-readiness Build and verify this Windows installer, then prepare the
 
 ## Paper Writing
 
-### [`paper-section-playbook`](../skills/paper-section-playbook)
+### [`paper-writing`](../skills/paper-writing)
 
-Plan and restructure sections of computer-vision, 3D-perception, and autonomous-driving research papers.
+Draft sections, refine prose, and check manuscript-wide consistency while preserving the paper's focus and evidence boundaries.
 
-- Tags: `paper-writing`, `computer-vision`, `structure`, `methodology`
+- Tags: `paper-writing`, `structure`, `editing`, `consistency`
 - Requirements: none beyond the tools needed for the task
 - Provenance: `original`
 - Source: original project work
 - License: `MIT`; see [notice](../NOTICE.md)
 
 ```text
-$paper-section-playbook Plan the Related Work and Method structure for this 3D perception paper.
-```
-
-### [`paper-refinement-skills`](../skills/paper-refinement-skills)
-
-Refine research-paper logic and prose while preserving verified claims, terminology, notation, and citation boundaries.
-
-- Tags: `paper-writing`, `editing`, `academic-prose`, `clarity`
-- Requirements: none beyond the tools needed for the task
-- Provenance: `original`
-- Source: original project work
-- License: `MIT`; see [notice](../NOTICE.md)
-
-```text
-$paper-refinement-skills Tighten this introduction without strengthening unsupported claims.
+$paper-writing Revise this benchmark Introduction to connect the resource, its use, and the evidence without changing the results.
 ```
 
 ## Paper Review & Readiness

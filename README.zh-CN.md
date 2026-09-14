@@ -24,7 +24,7 @@
   <a href="assets/readme-overview.svg"><img src="assets/readme-overview.svg" width="100%" alt="一个任务经过已安装的 skill 和 Codex 检查点，最终成为可检查的产物"></a>
 </p>
 
-Codex Skills Library 收录了 19 个从真实科研、软件开发和日常技术工作中反复打磨
+Codex Skills Library 收录了 18 个从真实科研、软件开发和日常技术工作中反复打磨
 出来的可安装工作流。这里的 skill 更像一份轻量 SOP，不是模型，也不是几句万能
 提示词：它会告诉 Codex 先看什么、在哪些节点检查、最后留下什么产物，以及什么
 时候必须停下来交给人判断。
@@ -102,7 +102,7 @@ $app-bug-forensics 从用户看到的现象、日志和请求链路追查这个�
 合格的结果应区分已观察到的证据和待验证假设，找到真正失败的边界，并留下针对性的
 回归检查。
 
-不必一次装完 19 项。将 `experiment-planner` 换成[目标目录](#按目标浏览)中的任意
+不必一次装完 18 项。将 `experiment-planner` 换成[目标目录](#按目标浏览)中的任意
 skill 名称即可；安装后会在下一轮对话中可用。在敏感环境中使用前，请检查目标
 目录中的 `SKILL.md`、`LICENSE`、依赖和来源。私有 fork 与命令行安装方式见
 [单项安装说明](docs/INSTALL.md#install-one-skill-with-codex)。
@@ -162,8 +162,8 @@ python scripts/install.py \
   完成官方、最小权限的飞书接入；只有用户拒绝、环境不兼容或接入仍失败时才降级为
   Markdown。
 - **论文投稿前**：
-  `paper-section-playbook` &rarr; `paper-refinement-skills` &rarr;
-  `paper-review-panel`，组织论证、克制润色，并提前暴露可能改变接收判断的问题。
+  `paper-writing` 按需完成章节写作、局部润色或全文一致性检查。
+  需要独立评估接收风险时，再使用 `paper-review-panel`。
 - **收到正式 reviews 后**：
   由 `rebuttal-response-skills` 接手，逐条映射意见、证据和 reviewer-specific
   回复，不与投稿前评审混在一起。
@@ -179,7 +179,7 @@ python scripts/install.py \
 
 ## 按目标浏览
 
-下面提供 19 个 skills 的中文导航。英文 README 中的技能表和
+下面提供 18 个 skills 的中文导航。英文 README 中的技能表和
 [完整目录](docs/SKILL_CATALOG.md)由 [`skills.json`](skills.json) 自动生成，
 其中包含完整依赖、示例 prompt、许可证以及固定的上游 revision。
 
@@ -190,8 +190,7 @@ python scripts/install.py \
 | 搜索论文并核验主张与引用 | [`research-evidence`](skills/research-evidence) |
 | 深读近期论文、按需引导接入飞书并发布阅读报告 | [`feishu-paper-reading`](skills/feishu-paper-reading) |
 | 把研究想法变成可证伪实验矩阵 | [`experiment-planner`](skills/experiment-planner) |
-| 规划论文各章节的论证结构 | [`paper-section-playbook`](skills/paper-section-playbook) |
-| 在不扩大主张的前提下润色论文 | [`paper-refinement-skills`](skills/paper-refinement-skills) |
+| 论文各章节写作、局部润色与全文一致性检查 | [`paper-writing`](skills/paper-writing) |
 | 投稿前独立模拟顶会评审并评估接收风险 | [`paper-review-panel`](skills/paper-review-panel) |
 | 收到正式 reviews 后组织证据、起草回复并执行盲审 | [`rebuttal-response-skills`](skills/rebuttal-response-skills) |
 | 规划论文方法、架构和流程总览图 | [`paper-framework-figure-studio-pro`](skills/paper-framework-figure-studio-pro) |

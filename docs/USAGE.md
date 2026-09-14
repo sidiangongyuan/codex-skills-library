@@ -147,25 +147,39 @@ visibility still requires explicit authorization.
 
 ## Draft and refine a paper
 
-Ground claims before shaping sections:
+When the requested writing depends on uncertain sources, verify those sources:
 
 ```text
 $research-evidence Verify the papers and claims needed for this Introduction and Related Work. Separate confirmed evidence, uncertain candidates, and unsupported statements.
 ```
 
-Plan the argument at section and paragraph level:
+Use one writing entrypoint, choosing the scope that matches the task. For section
+drafting or restructuring:
 
 ```text
-$paper-section-playbook Design the Introduction and Related Work structure for this computer-vision paper. Assign one rhetorical job to each paragraph and preserve the verified evidence boundaries.
+$paper-writing Revise this benchmark Introduction so the data contribution, its use, and its evaluation form a coherent argument. Preserve verified evidence and the benchmark-first focus.
 ```
 
-Refine prose only after the structure and claims are stable:
+For a local clarity fix, keep the established argument:
 
 ```text
-$paper-refinement-skills Tighten these paragraphs for clarity, logic, transitions, and venue-appropriate style without strengthening claims, inventing citations, or changing notation.
+$paper-writing Tighten this paragraph and its transition without changing the results or restructuring unrelated sections.
 ```
 
-This order prevents polished wording from hiding an unsupported argument.
+For a manuscript-wide consistency check:
+
+```text
+$paper-writing Check terminology, claim support, tables, captions, and appendix consistency throughout this manuscript. Report concrete issues; do not edit files yet.
+```
+
+These are alternative modes, not a mandatory sequence. A review request does not
+authorize edits, and missing evidence does not authorize new experiments.
+
+The two retired writing entrypoints, `paper-section-playbook` and
+`paper-refinement-skills`, are replaced by `paper-writing` without compatibility
+aliases. Install the new skill and move the old installed folders outside your
+skill-discovery directories to avoid duplicate guidance. Their original versions
+remain recoverable from Git history.
 
 ## Review a paper before submission
 
@@ -190,7 +204,7 @@ Use `$paper-visual-craft` for final figures, plots, and tables:
 $paper-visual-craft Redesign and validate these figures and tables for hierarchy, typography, color accessibility, caption alignment, evidence clarity, and rendered PDF legibility.
 ```
 
-Finish with `$paper-refinement-skills` only for the text that changed during
+Use `$paper-writing` in local-refinement mode only for the text that changed during
 the evidence and visual review.
 
 ## Prepare a rebuttal

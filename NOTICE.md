@@ -29,12 +29,15 @@ License, copyright 2026 sidiangongyuan:
 - `codex-session-restore`
 - `feishu-paper-reading`
 - `github-project-release`
-- `paper-refinement-skills`
 - `paper-review-panel`
-- `paper-section-playbook`
 - `paper-share-html`
 - `paper-visual-craft`
+- `paper-writing`
 - `research-evidence`
+
+`paper-writing` consolidates the original `paper-section-playbook` and
+`paper-refinement-skills`. Their previous versions remain in Git history; the
+consolidated skill retains the same MIT copyright and license.
 
 ## Third-party and adapted skills
 

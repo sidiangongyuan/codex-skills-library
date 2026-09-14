@@ -29,7 +29,7 @@ rebuttal, figure, evidence, or GitHub release skills.
   runs unless the user explicitly asks for execution or a still-valid approval
   covers the ordinary continuation. A bounded same-config recovery stays
   within that approval; do not silently expand its scope.
-- Do not replace `paper-section-playbook`, `paper-refinement-skills`,
+- Do not replace `paper-writing`,
   `paper-review-panel`, `rebuttal-response-skills`, `paper-visual-craft`, or
   `github-project-release`; hand off to them only after the research plan or
   results are ready.

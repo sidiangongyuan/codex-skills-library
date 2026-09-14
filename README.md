@@ -24,7 +24,7 @@
   <a href="assets/readme-overview.svg"><img src="assets/readme-overview.svg" width="100%" alt="A task moves through an installed skill and Codex checkpoints to an inspectable result"></a>
 </p>
 
-Codex Skills Library collects 19 installable workflows distilled from repeated
+Codex Skills Library collects 18 installable workflows distilled from repeated
 research, software, and technical operations work. A skill is closer to a
 lightweight SOP than a prompt: it tells Codex what to inspect, which checkpoints
 matter, what artifact to leave behind, and when to stop for a human decision.
@@ -36,7 +36,7 @@ license, and provenance together.
 Research and paper work make up the largest part of the current catalog, but
 this is not a research-only library:
 
-- **Research and papers · 10 skills**: experiments, evidence, recent-paper
+- **Research and papers · 9 skills**: experiments, evidence, recent-paper
   reading, writing, review, rebuttal, figures, and presentations.
 - **Apps and UI · 5 skills**: product design, feature delivery, debugging, and
   application releases.
@@ -112,7 +112,7 @@ $app-bug-forensics Trace this intermittent timeout from the visible symptom thro
 A useful result should distinguish observations from hypotheses, identify the
 failing boundary, and leave behind a focused regression check.
 
-There is no need to install all 19 skills. Replace `experiment-planner` with any
+There is no need to install all 18 skills. Replace `experiment-planner` with any
 name in the [catalog](#browse-by-goal). The installed skill is available on the
 next turn. Review its `SKILL.md`, `LICENSE`, requirements, and provenance before
 using it in a sensitive environment. See the
@@ -179,9 +179,9 @@ legacy `--codex-home` compatibility, and troubleshooting.
   before publishing; Markdown fallback is reserved for a declined,
   incompatible, or unsuccessful setup.
 - **A paper before submission**:
-  `paper-section-playbook` &rarr; `paper-refinement-skills` &rarr;
-  `paper-review-panel` structures the argument, tightens it without inflating
-  claims, and exposes decision-changing review risks.
+  `paper-writing` handles section drafting, local refinement, or manuscript-wide
+  consistency as needed. Use `paper-review-panel` when you want an independent
+  assessment of decision-changing review risks.
 - **Official reviews and rebuttal**:
   `rebuttal-response-skills` takes over only after reviews arrive, mapping exact
   concerns to evidence and reviewer-specific responses.
@@ -218,8 +218,7 @@ the generated [full skill catalog](docs/SKILL_CATALOG.md).
 | App Development & Release | [`app-bug-forensics`](skills/app-bug-forensics) | Diagnose user-reported application failures from symptoms and logs through root cause and regression coverage. |
 | App Development & Release | [`app-release-readiness`](skills/app-release-readiness) | Prepare, package, publish, and verify desktop or web application releases without shipping stale artifacts. |
 | General Planning & Search | [`grill-me`](skills/grill-me) | Interview a user one decision at a time to stress-test an underspecified plan or design. |
-| Paper Writing | [`paper-section-playbook`](skills/paper-section-playbook) | Plan and restructure sections of computer-vision, 3D-perception, and autonomous-driving research papers. |
-| Paper Writing | [`paper-refinement-skills`](skills/paper-refinement-skills) | Refine research-paper logic and prose while preserving verified claims, terminology, notation, and citation boundaries. |
+| Paper Writing | [`paper-writing`](skills/paper-writing) | Draft sections, refine prose, and check manuscript-wide consistency while preserving the paper's focus and evidence boundaries. |
 | Paper Review & Readiness | [`paper-review-panel`](skills/paper-review-panel) | Independently review a paper before submission, synthesize top-conference concerns, and identify decision-changing readiness risks without editing the manuscript. |
 | Rebuttal & Author Response | [`rebuttal-response-skills`](skills/rebuttal-response-skills) | Run an evidence-grounded rebuttal lifecycle from exact concern mapping and approved experiments through reviewer-specific responses and blind final audits. |
 | Figures & Tables | [`paper-framework-figure-studio-pro`](skills/paper-framework-figure-studio-pro) | Plan source-grounded method, architecture, pipeline, system, and agent-workflow figures for CS and deep-learning papers. |

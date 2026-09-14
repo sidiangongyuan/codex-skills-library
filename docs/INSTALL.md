@@ -74,20 +74,20 @@ Repeat `--skill` for each selection:
 python scripts/install.py \
   --skill experiment-planner \
   --skill research-evidence \
-  --skill paper-section-playbook \
+  --skill paper-writing \
   --dry-run
 
 python scripts/install.py \
   --skill experiment-planner \
   --skill research-evidence \
-  --skill paper-section-playbook
+  --skill paper-writing
 ```
 
 PowerShell accepts the same arguments on one line:
 
 ```powershell
-python scripts/install.py --skill experiment-planner --skill research-evidence --skill paper-section-playbook --dry-run
-python scripts/install.py --skill experiment-planner --skill research-evidence --skill paper-section-playbook
+python scripts/install.py --skill experiment-planner --skill research-evidence --skill paper-writing --dry-run
+python scripts/install.py --skill experiment-planner --skill research-evidence --skill paper-writing
 ```
 
 Use exact catalog names. If any requested name is unknown or any source
