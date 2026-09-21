@@ -103,6 +103,13 @@ Writing rules:
 
 - Prefer short declarative sentences and terminology already used in the
   submission. Introduce a new term only when necessary and define it once.
+- Use the order direct answer, evidence, and supported impact. Avoid opening or
+  closing with an apology, “we acknowledge,” or a pre-emptive concession when the
+  evidence is already clear.
+- When a table fully reports a secondary metric or tradeoff, point to the measured
+  value and explain its impact only if it changes the reviewer's question, the
+  comparison's fairness, or the claim's applicability. Do not manufacture a
+  negative rhetorical ending from a table-visible value.
 - If the review relies on an incorrect or incomplete premise, correct it
   politely with submitted evidence, then answer the underlying concern.
 - Stay within that reviewer's explicit concerns. Shared evidence may be reused,
@@ -113,6 +120,10 @@ Writing rules:
   is needed to change the overall assessment.
 - Never promise an experiment, release, revision, capability, or positive
   future result merely to make the response sound complete.
+
+These are style constraints, not a way to evade a review. A reviewer-requested
+negative result, evidence gap, or boundary remains part of the answer; state it
+plainly and narrow the claim when necessary.
 
 ## Present Experiments and Numbers
 

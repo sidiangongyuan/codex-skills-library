@@ -20,7 +20,10 @@ the question and finding central rather than forcing a proposed model.
 Keep verified headline numbers when they substantiate the main point. Select them
 for meaning rather than a quota; preserve metric and comparison scope. The final
 sentence may state a measured result or a supported implication. It need not end
-with a leaderboard, competitor concession, or an additional diagnostic.
+with a leaderboard, competitor concession, or an additional diagnostic. Do not
+use the final sentence to append a secondary cost already explicit in a complete
+table. If a condition changes the interpretation of the abstract's claim, state
+it directly at the relevant point.
 
 Check the venue's actual abstract limit when compliance is in scope. A customary
 length or example is not a venue requirement. Do not squeeze a disconnected topic

@@ -21,6 +21,19 @@ premise, or a category error before rewriting.
 - Keep parallel conditions parallel; do not imply chronological recovery with
   "subsequently" when two independent configurations were compared.
 
+## Direct result prose
+
+- End a result paragraph on the supported finding, contribution, or implication
+  when a complete table already shows a secondary metric or tradeoff. Do not
+  repeat that value as a negative rhetorical turn.
+- Use “but,” “however,” and “although” when the contrast changes the logic of the
+  claim. Do not use them to append a self-protective caveat after a positive result.
+  Likewise, avoid “we acknowledge” and “it should be noted” when they only
+  pre-empt criticism.
+- Retain a condition that changes fairness, applicability, or claim scope. Place
+  it where the reader interprets the comparison and state it directly, rather than
+  deleting it or making every result sentence end with it.
+
 Preserve technical meaning, equations, and verified evidence. Match the project's
 punctuation and notation conventions; do not impose a universal ban on a mark or
 a fixed sentence budget. Punctuate displayed equations as parts of their sentences

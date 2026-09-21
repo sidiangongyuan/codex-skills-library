@@ -160,6 +160,15 @@ question rather than editorial labels. Explain unfamiliar terms where they
 first matter without calling the audience outsiders or announcing a simplified
 version.
 
+Let a readable table or figure carry secondary metrics and tradeoffs when it
+clearly shows the metric, unit, direction, comparison scope, and necessary
+conditions. The narration and slide copy should state the main finding and its
+meaning; do not make a table-visible drawback the final line of a talk track.
+Keep a boundary condition when it affects fairness, applicability, or the central
+claim, and state it directly where the audience interprets the evidence. Avoid
+defensive setup or pre-emptive concessions; contrast words remain appropriate
+when they express a real logical relation.
+
 When literary, historical, or cross-disciplinary language participates in the
 paper's argument, include it only when it improves the talk. Preserve the full
 English sentence, provide the full title of the cited article or book, and let

@@ -64,6 +64,11 @@ license: MIT
      arrows, or semantic colors, compute the comparison with the same precision
      and directionality; do not paste raw values into a delta-coded table.
    - Put interpretation in captions or prose, not inside plot areas, unless a small label clarifies a data point without occluding information.
+   - Let a complete table or caption carry secondary metrics and tradeoffs when
+     their units, directions, comparison scope, and necessary conditions are
+     clear. Let the surrounding prose carry the main finding; do not restate a
+     table-visible tradeoff as a negative conclusion. Keep a boundary in prose
+     when it changes fairness, applicability, or claim interpretation.
    - For diagnostic figures, show metric behavior without implying a causal
      mechanism unless the experimental design directly tests causality. The
      caption should say what the diagnostic supports and what it does not prove.

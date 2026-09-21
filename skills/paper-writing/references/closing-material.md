@@ -3,7 +3,9 @@
 Close on what the work enables or establishes, using the same claim boundaries as
 the experiments. Do not replay every module, label type, training variant, and
 control condition. A verified headline number can help when it anchors the main
-takeaway; neither a numerical ending nor a number-free ending is mandatory.
+takeaway; neither a numerical ending nor a number-free ending is mandatory. Do
+not make a secondary cost already visible in a complete table the final sentence;
+end on the contribution or supported implication.
 
 Do not introduce new results, mechanisms, terminology, or universal claims in the
 Conclusion. For a benchmark, the takeaway can concern the learning and evaluation
@@ -13,7 +15,9 @@ Use enough space for the actual argument without enforcing a paragraph quota.
 Limitations belong where readers and the venue need them. State the affected
 scope and available evidence directly; do not turn a known limitation into vague
 future work to sound confident. Equally, do not repeat defensive disclaimers in
-every section. A pointer to a limitations section is allowed when useful.
+every section or restate a table-visible tradeoff as a negative closing clause.
+A material limitation that changes fairness, applicability, or the central claim
+must remain visible; a pointer to a limitations section is allowed when useful.
 
 Use the supplement for extended construction details, prompts, annotation
 examples, metric definitions, reproducibility settings, and additional results

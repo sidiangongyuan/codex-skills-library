@@ -37,6 +37,23 @@ the next sentence. This does not permit hiding a changed input budget or other
 material condition. Attach the necessary condition to the comparison concisely;
 do not append every unknown about every configuration.
 
+### Let tables carry secondary tradeoffs
+
+- When a table clearly reports a secondary metric with its unit, direction or
+  interpretation, comparison scope, and necessary conditions, let the table carry
+  that comparison. Use the surrounding prose for the primary finding and why it
+  matters.
+- Do not turn a table-visible tradeoff into a final “but/however/although” clause
+  after a positive result. A neutral pointer such as “Table X also reports memory
+  and latency” is sufficient when navigation helps.
+- Keep a secondary result in prose when it changes fairness, applicability, or the
+  meaning of the central claim, or when a reviewer explicitly asks about it. State
+  the measured fact and its impact directly once; do not omit it to improve tone.
+- Example: replace “The method is more accurate, but uses more memory” with
+  “The method improves accuracy under the evaluated setting (Table X).” If the
+  memory requirement limits the claimed deployment setting, state that boundary
+  in the setup or limitations discussion.
+
 Separate measured observations from plausible explanations and causal conclusions.
 A paragraph may simply state what the comparison shows; it need not manufacture
 a cause for every gain or repeat what the experiment does not prove. If uncertainty

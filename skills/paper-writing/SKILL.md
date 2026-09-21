@@ -78,6 +78,35 @@ Separate the manuscript-ready replacement from the explanation to the author.
 An evidence gap may need an editorial note without becoming a disclaimer inside
 every revised sentence. Do not insert pending-run status into finished result prose.
 
+## Result prose and tone
+
+- Lead result paragraphs, abstracts, and conclusions with the supported main
+  finding, contribution, or scientific implication. Let the paragraph land on
+  that result rather than on a secondary cost that the reader can already inspect
+  in a complete table.
+- Let a table carry secondary metrics and tradeoffs when it gives the metric,
+  unit, direction or interpretation, comparison scope, and necessary conditions
+  clearly. A short table pointer is enough; do not repeat a visible value merely
+  to make the prose sound balanced.
+- Keep a condition in prose when omitting it would change the interpretation of
+  fairness, applicability, or the central claim. State it once in the setup,
+  caption, result discussion, or limitations section where it matters, instead of
+  attaching it as a defensive final clause to every positive result.
+- Prefer direct declarative language to defensive framing such as “we
+  acknowledge,” “it should be noted,” or a pre-emptive concession. “But,”
+  “however,” and “although” remain available when they express a real logical
+  dependency; do not use them to manufacture a negative ending after a supported
+  finding.
+- For example, replace “Our method improves AP, but uses more memory” with
+  “Our method improves AP under the matched setting (Table X).” If memory
+  changes deployment feasibility or comparison validity, state that condition
+  plainly where the reader needs it rather than hiding it or repeating it as a
+  rhetorical concession.
+- The same rule applies to Chinese prose: replace “性能更好，但显存更高” with
+  “在评测设置下，该方法取得更高性能（表 X）” when the table already reports
+  memory. State the memory boundary separately when it changes the deployment
+  claim or comparison validity.
+
 ## Finish and hand off
 
 Check that the changed text answers its intended reader question, follows from

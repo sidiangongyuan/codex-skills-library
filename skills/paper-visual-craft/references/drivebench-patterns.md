@@ -24,7 +24,11 @@ Use DriveBench as a design reference, not an asset source. Borrow layout logic, 
 - Put models as rows when comparing benchmark or model families.
 - Use light highlights for the reference input, proposed dataset/model, and strongest control rows.
 - Keep captions short but explicit about mark meanings, control definitions, and whether judge scores are secondary.
-- Let the table carry the comparison and let the prose carry the story. DriveBench-style polish works because the reader can scan the conditions, controls, and metric families without reading implementation notes.
+- Let the table carry the comparison, including secondary metrics, and let the
+  prose carry the main story. DriveBench-style polish works because the reader
+  can scan the conditions, controls, and metric families without reading
+  implementation notes. State a secondary metric in prose only when it changes
+  fairness, applicability, or the claim boundary.
 - For unfinished QA or control diagnostics, reserve the DriveBench-style table
   structure with the project's explicit missing-value markers. Preserve pending
   (`TBD`) versus inapplicable (`N/A`) when the draft schema defines that

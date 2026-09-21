@@ -25,6 +25,12 @@ For every concern:
 5. State only the implication supported by that evidence.
 6. Add a revision or future direction only when needed and approved.
 
+Use direct declarative wording throughout. If a complete table already shows a
+secondary metric or tradeoff, let the table carry that detail and make the prose
+land on the answer's supported impact. Keep the metric in the response when the
+reviewer asks about it or when it changes fairness, applicability, or claim scope;
+state it once without an apologetic or defensive closing turn.
+
 If several new experiments share one dataset, model pair, and protocol, define
 that setup once in the response opening. Define exceptions locally.
 

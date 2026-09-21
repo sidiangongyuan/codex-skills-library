@@ -32,7 +32,10 @@
 ## Cell Content
 
 - Keep table cells short: `FDE/Cmd/Macro`, `Acc`, `Language/GPT`, `Ego + infra`, `No image`.
-- Move definitions and caveats into the caption or surrounding prose.
+- Move definitions and necessary interpretation into the caption or surrounding
+  prose. When a complete table already makes a secondary metric or tradeoff
+  explicit, do not restate it as a negative prose conclusion; retain it in prose
+  when it changes fairness, applicability, or claim interpretation.
 - Avoid sentence-length interpretation cells unless the table is explicitly a diagnostic summary.
 - Follow the project's explicit missing-value schema for unknown, pending, or
   inapplicable values. If the schema distinguishes pending (`TBD`) from
