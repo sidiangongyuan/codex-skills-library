@@ -24,7 +24,7 @@
   <a href="assets/readme-overview.svg"><img src="assets/readme-overview.svg" width="100%" alt="A task moves through an installed skill and Codex checkpoints to an inspectable result"></a>
 </p>
 
-Codex Skills Library collects 18 installable workflows distilled from repeated
+Codex Skills Library collects 19 installable workflows distilled from repeated
 research, software, and technical operations work. A skill is closer to a
 lightweight SOP than a prompt: it tells Codex what to inspect, which checkpoints
 matter, what artifact to leave behind, and when to stop for a human decision.
@@ -112,7 +112,7 @@ $app-bug-forensics Trace this intermittent timeout from the visible symptom thro
 A useful result should distinguish observations from hypotheses, identify the
 failing boundary, and leave behind a focused regression check.
 
-There is no need to install all 18 skills. Replace `experiment-planner` with any
+There is no need to install all 19 skills. Replace `experiment-planner` with any
 name in the [catalog](#browse-by-goal). The installed skill is available on the
 next turn. Review its `SKILL.md`, `LICENSE`, requirements, and provenance before
 using it in a sensitive environment. See the
@@ -188,7 +188,8 @@ legacy `--codex-home` compatibility, and troubleshooting.
 - **Figures, tables, and a research talk**:
   `paper-framework-figure-studio-pro` &rarr; `paper-visual-craft` &rarr;
   `paper-share-html` plans the visual story, refines the evidence, and prepares
-  an audience-ready presentation.
+  an audience-ready presentation. `paper-ppt` prepares the talk as an editable
+  PowerPoint deck with step-page reveals and timed speaker notes.
 - **An application or open-source release**:
   `app-feature-craft` &rarr; `app-bug-forensics` &rarr;
   `app-release-readiness` builds the feature, traces failures to root cause,
@@ -224,6 +225,7 @@ the generated [full skill catalog](docs/SKILL_CATALOG.md).
 | Figures & Tables | [`paper-framework-figure-studio-pro`](skills/paper-framework-figure-studio-pro) | Plan source-grounded method, architecture, pipeline, system, and agent-workflow figures for CS and deep-learning papers. |
 | Figures & Tables | [`paper-visual-craft`](skills/paper-visual-craft) | Design, redraw, and validate publication-ready research figures and tables while preserving exact evidence. |
 | Paper Communication | [`paper-share-html`](skills/paper-share-html) | Create source-grounded, responsive paper presentations with readable PDF-extracted tables, varied explanatory diagrams, optional presenter-paced reveals, and live-talk browser QA. |
+| Paper Communication | [`paper-ppt`](skills/paper-ppt) | Turn a paper into an editable PPTX talk with the paper's own figures and tables, a stated talk logic, every figure panel explained, one takeaway per page, step-page reveals, timed speaker notes, and independent review. |
 | Operations & Release | [`github-project-release`](skills/github-project-release) | Prepare a clean GitHub project repository with publication audits and controlled release workflows. |
 | Operations & Release | [`codex-session-restore`](skills/codex-session-restore) | Diagnose and restore active Codex Desktop sidebar sessions after provider switches without changing authentication. |
 

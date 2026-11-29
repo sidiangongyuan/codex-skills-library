@@ -1,0 +1,6 @@
+{
+  "name": "paper-ppt-work",
+  "private": true,
+  "description": "Copy into a work folder and run npm install to get the slide generator used by scripts/deck.js",
+  "dependencies": { "pptxgenjs": "4.0.1" }
+}

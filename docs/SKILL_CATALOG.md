@@ -250,6 +250,20 @@ Create source-grounded, responsive paper presentations with readable PDF-extract
 $paper-share-html Turn this paper into a fluent 15-minute HTML talk, keep extracted tables readable before zoom, use paced reveals only for genuine sequences, and verify desktop, mobile, and print behavior.
 ```
 
+### [`paper-ppt`](../skills/paper-ppt)
+
+Turn a paper into an editable PPTX talk with the paper's own figures and tables, a stated talk logic, every figure panel explained, one takeaway per page, step-page reveals, timed speaker notes, and independent review.
+
+- Tags: `paper`, `presentation`, `pptx`, `slides`, `speaker-notes`, `journal-club`
+- Requirements: Node.js and npm (pptxgenjs 4.0.1, pinned by the bundled package.json); Python 3 with Pillow; LibreOffice and poppler-utils for rendering checks and handouts; TeX Live with pdfcrop when exporting figures and tables from LaTeX sources; Noto Sans CJK fonts to preview Chinese text
+- Provenance: `original`
+- Source: original project work
+- License: `MIT`; see [notice](../NOTICE.md)
+
+```text
+$paper-ppt Make a 15-minute conference talk from this paper's LaTeX source: English slides with a Chinese line under each title and Chinese takeaways, the paper's own figures with every panel explained, step pages for reveals, and timed speaker notes.
+```
+
 ## Operations & Release
 
 ### [`github-project-release`](../skills/github-project-release)

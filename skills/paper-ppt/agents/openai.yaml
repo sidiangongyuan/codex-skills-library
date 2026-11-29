@@ -1,0 +1,6 @@
+interface:
+  display_name: "Paper PPT"
+  short_description: "Research talk slides from a paper: plain academic look, paper figures, speaker notes, step pages"
+  default_prompt: "Use $paper-ppt to make a talk from this paper: ask me the few things the paper cannot tell you, pilot three pages for my approval, then build and review the full deck."
+policy:
+  allow_implicit_invocation: true

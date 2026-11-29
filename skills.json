@@ -227,6 +227,20 @@
       "notice_path": "NOTICE.md"
     },
     {
+      "name": "paper-ppt",
+      "category": "Paper Communication",
+      "description": "Turn a paper into an editable PPTX talk with the paper's own figures and tables, a stated talk logic, every figure panel explained, one takeaway per page, step-page reveals, timed speaker notes, and independent review.",
+      "path": "skills/paper-ppt",
+      "example_prompt": "$paper-ppt Make a 15-minute conference talk from this paper's LaTeX source: English slides with a Chinese line under each title and Chinese takeaways, the paper's own figures with every panel explained, step pages for reveals, and timed speaker notes.",
+      "tags": ["paper", "presentation", "pptx", "slides", "speaker-notes", "journal-club"],
+      "requirements": ["Node.js and npm (pptxgenjs 4.0.1, pinned by the bundled package.json)", "Python 3 with Pillow", "LibreOffice and poppler-utils for rendering checks and handouts", "TeX Live with pdfcrop when exporting figures and tables from LaTeX sources", "Noto Sans CJK fonts to preview Chinese text"],
+      "provenance": "original",
+      "source_url": "",
+      "source_revision": "",
+      "license_spdx": "MIT",
+      "notice_path": "NOTICE.md"
+    },
+    {
       "name": "github-project-release",
       "category": "Operations & Release",
       "description": "Prepare a clean GitHub project repository with publication audits and controlled release workflows.",
