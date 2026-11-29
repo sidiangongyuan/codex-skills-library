@@ -24,7 +24,7 @@
   <a href="assets/readme-overview.svg"><img src="assets/readme-overview.svg" width="100%" alt="一个任务经过已安装的 skill 和 Codex 检查点，最终成为可检查的产物"></a>
 </p>
 
-Codex Skills Library 收录了 18 个从真实科研、软件开发和日常技术工作中反复打磨
+Codex Skills Library 收录了 19 个从真实科研、软件开发和日常技术工作中反复打磨
 出来的可安装工作流。这里的 skill 更像一份轻量 SOP，不是模型，也不是几句万能
 提示词：它会告诉 Codex 先看什么、在哪些节点检查、最后留下什么产物，以及什么
 时候必须停下来交给人判断。
@@ -102,7 +102,7 @@ $app-bug-forensics 从用户看到的现象、日志和请求链路追查这个�
 合格的结果应区分已观察到的证据和待验证假设，找到真正失败的边界，并留下针对性的
 回归检查。
 
-不必一次装完 18 项。将 `experiment-planner` 换成[目标目录](#按目标浏览)中的任意
+不必一次装完 19 项。将 `experiment-planner` 换成[目标目录](#按目标浏览)中的任意
 skill 名称即可；安装后会在下一轮对话中可用。在敏感环境中使用前，请检查目标
 目录中的 `SKILL.md`、`LICENSE`、依赖和来源。私有 fork 与命令行安装方式见
 [单项安装说明](docs/INSTALL.md#install-one-skill-with-codex)。
@@ -169,7 +169,8 @@ python scripts/install.py \
   回复，不与投稿前评审混在一起。
 - **方法图、表格和组会分享**：
   `paper-framework-figure-studio-pro` &rarr; `paper-visual-craft` &rarr;
-  `paper-share-html`，先规划视觉叙事，再完善证据表达和演示页面。
+  `paper-share-html`，先规划视觉叙事，再完善证据表达和演示页面。需要可编辑的
+  PPT 报告时用 `paper-ppt`，它按分步页呈现内容，并为每页写好讲稿和用时。
 - **应用开发或开源发布**：
   `app-feature-craft` &rarr; `app-bug-forensics` &rarr;
   `app-release-readiness`，完成开发、定位根因，并核验真正发布出去的产物。
@@ -179,7 +180,7 @@ python scripts/install.py \
 
 ## 按目标浏览
 
-下面提供 18 个 skills 的中文导航。英文 README 中的技能表和
+下面提供 19 个 skills 的中文导航。英文 README 中的技能表和
 [完整目录](docs/SKILL_CATALOG.md)由 [`skills.json`](skills.json) 自动生成，
 其中包含完整依赖、示例 prompt、许可证以及固定的上游 revision。
 
@@ -196,6 +197,7 @@ python scripts/install.py \
 | 规划论文方法、架构和流程总览图 | [`paper-framework-figure-studio-pro`](skills/paper-framework-figure-studio-pro) |
 | 设计并验证论文图表 | [`paper-visual-craft`](skills/paper-visual-craft) |
 | 制作表格清晰、可按演讲节奏呈现的论文分享 HTML | [`paper-share-html`](skills/paper-share-html) |
+| 把论文做成可编辑的 PPT 报告：讲解逻辑清楚、每个子图都讲到、分步页与计时讲稿 | [`paper-ppt`](skills/paper-ppt) |
 | 把产品需求做成可交付功能 | [`app-feature-craft`](skills/app-feature-craft) |
 | 从现象和日志定位应用问题 | [`app-bug-forensics`](skills/app-bug-forensics) |
 | 测试、打包并核验应用发布 | [`app-release-readiness`](skills/app-release-readiness) |

@@ -29,6 +29,7 @@ License, copyright 2026 sidiangongyuan:
 - `codex-session-restore`
 - `feishu-paper-reading`
 - `github-project-release`
+- `paper-ppt`
 - `paper-review-panel`
 - `paper-share-html`
 - `paper-visual-craft`
@@ -61,6 +62,15 @@ vendored or installed by this library.
 At that revision the upstream README declares MIT-0, but the repository does
 not contain a standalone license file. This library does not vendor its zip
 bundle, PDF/PNG examples, generated outputs, or large asset library.
+
+## Bundled fonts
+
+`paper-ppt` bundles Carlito Regular, Bold, and Italic, version 1.104, unchanged
+from [`google/fonts@605c9f2`](https://github.com/google/fonts/tree/605c9f29dd5770762bd7ee8ea8ac4ae7664b2b7b/ofl/carlito).
+Carlito is copyright 2013 The Carlito Project Authors and is licensed under the
+SIL Open Font License 1.1; the license text travels with the fonts in
+`skills/paper-ppt/fonts/OFL.txt`. The fonts only render previews with the
+metrics of Calibri; the decks the skill produces name Calibri and embed no font.
 
 ## External tools
 

@@ -250,6 +250,16 @@ lab meeting, journal club, or cross-disciplinary report:
 $paper-share-html Create a source-grounded 15-minute HTML presentation from this paper. Build a fluent live-talk argument, preserve complete quotations and citations, keep PDF-extracted tables readable before zoom, use paced reveals only for genuine explanatory sequences, and verify desktop, mobile, print, and fallback behavior in a real browser.
 ```
 
+Use `$paper-ppt` when the talk must be an editable PowerPoint deck:
+
+```text
+$paper-ppt Make a 15-minute conference talk from this paper's LaTeX source: English slides with a Chinese line under each title and Chinese takeaways, the paper's own figures with every panel explained, step pages for reveals, and timed speaker notes.
+```
+
+It states the logic of the talk before laying out pages, keeps an inventory of
+the figure panels it shows, gives each page one short takeaway, and checks its
+crops and marks against the rendered figures before an independent review.
+
 Use `$research-evidence` first if the presentation depends on uncertain
 external claims. Use `$paper-visual-craft` when a figure or table needs a
 substantial redesign instead of faithful extraction.
