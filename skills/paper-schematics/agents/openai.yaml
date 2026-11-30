@@ -1,0 +1,7 @@
+interface:
+  display_name: "Paper Schematics"
+  short_description: "Draw paper teasers and method overviews in TikZ"
+  default_prompt: "Use $paper-schematics to draw this paper's method overview figure in TikZ, audit it at print size, and fit it into the paper."
+
+policy:
+  allow_implicit_invocation: true
