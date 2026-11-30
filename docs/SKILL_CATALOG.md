@@ -234,6 +234,20 @@ Design, redraw, and validate publication-ready research figures and tables while
 $paper-visual-craft Redesign this ablation table so reviewers can scan the main evidence quickly.
 ```
 
+### [`paper-schematics`](../skills/paper-schematics)
+
+Draw paper teasers, method overviews, motivation and module figures in TikZ with a per-paper visual vocabulary, print-size audits, and independent review.
+
+- Tags: `paper-figures`, `tikz`, `diagram`, `teaser`, `architecture`
+- Requirements: pdflatex with TikZ, pgfplots, helvet, sansmath and fontawesome5; Python 3 with pymupdf and Pillow; pdftoppm from poppler-utils
+- Provenance: `adapter`
+- Source: [source map](../skills/paper-schematics/references/source-map.md)
+- License: `MIT`; see [notice](../NOTICE.md)
+
+```text
+$paper-schematics Draw the method overview figure for this paper in TikZ and fit it into the two-column layout.
+```
+
 ## Paper Communication
 
 ### [`paper-share-html`](../skills/paper-share-html)

@@ -1,0 +1,92 @@
+% Visual vocabulary of <PAPER> - loaded by every schematic: \documentclass[tikz,border=1pt]{standalone} \input{vocab}
+% Fill in the header first; the reviewer checks figures against it and the audit census names its colours.
+%
+% Roles (one colour each, same meaning in every figure):
+%   roleA = <e.g. the method / agent 1>      roleB = <e.g. a second agent / data source>
+%   cost  = <e.g. the baseline's cost or a failure; nothing else uses it>
+%   ink = text and data flow, mute = secondary lines and frozen parts, faint = shading
+% Glyphs: square = <one instance/token>, zigzag = <one map/structure element>, card = <a memory>,
+%         packet = <one message>, plates = <an encoder>, badge = <a numbered step cited in the caption>
+%         The glyph block below is an example set: keep a glyph only if its meaning exists in this
+%         paper, delete the rest, and add this paper's own glyphs in the same style.
+% Icons:  frozen = snowflake (roleAm), trained = flame (hotc; keep hotc distinct from every role colour)
+% Lines:  flow = data, nxt (dashed) = <next frame / time>, trainonly (dotted) = training only,
+%         hero = <the relation the claim is about>
+% Print:  figures are drawn at <W> cm (= \textwidth) and included at 100%;
+%         Helvetica 0.92: 9/8/7 pt nominal print as 8.3/7.4/6.4 pt.
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\sansmath
+\usepackage{amsmath,amssymb}
+\usepackage{fontawesome5}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,patterns.meta,decorations.pathreplacing,backgrounds,fit,shapes.misc}
+% ---------------------------------------------------------------- roles (replace the values, keep the names)
+\definecolor{roleA}{HTML}{1F4E79}   % base
+\definecolor{roleAm}{HTML}{4A86C5}  % mid tone (icons, secondary marks)
+\definecolor{roleAl}{HTML}{9CC3E6}  % light fill
+\definecolor{roleB}{HTML}{E08A2C}
+\definecolor{roleBl}{HTML}{F5CFA0}
+\definecolor{cost}{HTML}{C0504D}
+\definecolor{costl}{HTML}{E6A5A3}
+\definecolor{ink}{HTML}{262626}
+\definecolor{mute}{HTML}{8C8C8C}
+\definecolor{faint}{HTML}{EFEFEF}
+\definecolor{hotc}{HTML}{3A3A3A}   % trained icon: neutral by default; a warm colour only if no role is warm
+\colorlet{sub}{mute!70!ink}
+% ---------------------------------------------------------------- glyph grid
+\newcommand{\sqs}{0.12}   % square side (cm)
+\newcommand{\sqg}{0.035}  % gap between squares (cm)
+% a row of n squares from (x,y) top-left: \tokrow{x}{y}{n}{colour}
+\newcommand{\tokrow}[4]{\foreach \c in {1,...,#3}{\fill[#4] ({#1+(\c-1)*(\sqs+\sqg)},{#2}) rectangle ++(\sqs,-\sqs);}}
+% a column of n squares: \tokcol{x}{y}{n}{colour}
+\newcommand{\tokcol}[4]{\foreach \k in {1,...,#3}{\fill[#4] ({#1},{#2-(\k-1)*(\sqs+\sqg)}) rectangle ++(\sqs,-\sqs);}}
+% a row of squares with one colour each: \cellrow{x}{y}{c1,c2,...}
+\newcommand{\cellrow}[3]{\foreach \c [count=\i from 0] in {#3}{\fill[\c] ({#1+\i*(\sqs+\sqg)},{#2}) rectangle ++(\sqs,-\sqs);}}
+% one zigzag (map/structure element) at (x,y): \zig{x}{y}{colour}
+\newcommand{\zig}[3]{\draw[#3,line width=0.75pt,line join=round] ({#1},{#2-0.035}) -- ++(0.04,0.07) -- ++(0.04,-0.07) -- ++(0.04,0.07);}
+% memory card, 2 x 6 cells: \memcard{cx}{cy}{row-1 colours}{row-2 colours}{frame colour}
+\newcommand{\memcard}[5]{%
+  \draw[#5,fill=white,line width=0.5pt,rounded corners=1.5pt] ({#1-0.505},{#2-0.1875}) rectangle ({#1+0.505},{#2+0.1875});
+  \cellrow{#1-0.4475}{#2+0.1375}{#3}\cellrow{#1-0.4475}{#2-0.0175}{#4}}
+% message packet: \packet{left x}{centre y}{n squares}{n zigzags}{frame colour}{content colour}
+\newcommand{\packet}[6]{%
+  \pgfmathsetmacro{\pw}{#4>0 ? 0.17+#3*0.135+(#4-1)*0.20+0.12+0.07 : 0.17+#3*0.135-0.035+0.07}%
+  \draw[#5,fill=white,line width=0.4pt,rounded corners=1pt] ({#1},{#2-0.12}) rectangle ++(\pw,0.24);
+  \fill[mute!60] ({#1+0.025},{#2-0.095}) rectangle ++(0.075,0.19);
+  \ifnum#3>0 \foreach \k in {1,...,#3}{\fill[#6] ({#1+0.17+(\k-1)*0.135},{#2-0.06}) rectangle ++(0.10,0.12);}\fi
+  \ifnum#4>0 \foreach \k in {1,...,#4}{\zig{#1+0.17+#3*0.135+(\k-1)*0.20}{#2}{#6}}\fi}
+% encoder: three slanted feature plates, lower-left corner (x,y), fill
+\newcommand{\plates}[3]{%
+  \foreach \k/\h in {0/0.62,1/0.50,2/0.38}{%
+    \pgfmathsetmacro{\xx}{#1+\k*0.17}\pgfmathsetmacro{\yy}{#2+(0.62-\h)/2}%
+    \filldraw[fill=#3,draw=mute,line width=0.3pt,line join=round]
+      (\xx,\yy) -- ++(0.10,0.07) -- ++(0,\h) -- ++(-0.10,-0.07) -- cycle;}}
+% a cross mark: \xmark{x}{y}{colour}
+\newcommand{\xmark}[3]{\draw[#3,line width=0.8pt] ({#1-0.055},{#2-0.055}) -- ++(0.11,0.11) ({#1-0.055},{#2+0.055}) -- ++(0.11,-0.11);}
+\newcommand{\frozen}{\textcolor{roleAm}{\faSnowflake}}
+\newcommand{\trained}{\textcolor{hotc}{\faFire}}
+% ---------------------------------------------------------------- type, lines, boxes, badges
+\newcommand{\fsA}{\fontsize{7}{8}\selectfont}
+\tikzset{
+  fT/.style={font=\fontsize{9}{10}\selectfont\bfseries,inner sep=1pt},
+  fM/.style={font=\fontsize{8}{9}\selectfont,inner sep=1pt},
+  fA/.style={font=\fontsize{7}{8}\selectfont,inner sep=1pt},
+  ico/.style={font=\fontsize{8}{8}\selectfont,inner sep=0pt},
+  icoL/.style={font=\fontsize{9}{9}\selectfont,inner sep=0pt},
+  flow/.style={->,ink,line width=0.55pt},
+  nxt/.style={->,mute,densely dashed,line width=0.5pt},
+  trainonly/.style={->,mute,densely dotted,line width=0.6pt},
+  hero/.style={->,roleA,line width=0.85pt},   % colour of the role the claim is about
+  trainwire/.style={mute,densely dotted,line width=0.6pt},
+  trainpanel/.style={mute,densely dotted,line width=0.5pt,rounded corners=3pt},
+  variantcurve/.style={densely dashed,line width=0.8pt,line join=round,mark options={solid,fill=white,line width=0.6pt}},
+  frzbox/.style={draw=mute,line width=0.4pt,rounded corners=2pt,fill=faint},
+  trnbox/.style={draw=roleA,line width=0.6pt,rounded corners=2pt,fill=white},
+  selbox/.style={draw=mute,line width=0.4pt,rounded corners=2pt,fill=white},
+  panelA/.style={fill=roleA!6,rounded corners=3pt},
+  panelB/.style={fill=roleB!9,rounded corners=3pt},
+  stp/.style={circle,fill=ink,text=white,font=\fontsize{7}{7}\selectfont\bfseries,inner sep=0pt,minimum size=0.32cm},
+}
