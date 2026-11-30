@@ -255,6 +255,20 @@
       "notice_path": "NOTICE.md"
     },
     {
+      "name": "pptgen-drawio",
+      "category": "Paper Communication",
+      "description": "Create editable Draw.io and PowerPoint slides for grant proposals, thesis defenses, and research briefings. Check Chinese text wrapping and overflow in the exported deck.",
+      "path": "skills/pptgen-drawio",
+      "example_prompt": "$pptgen-drawio Turn these research objectives into one technical roadmap slide for a grant proposal. Deliver editable .drawio and .pptx files and check the Chinese labels for overflow.",
+      "tags": ["drawio", "pptx", "grant-proposals", "thesis-defense", "cjk"],
+      "requirements": ["Python 3 with drawio2pptx (tested with 0.0.7), python-pptx and Pillow", "Installed fonts matching the Chinese labels for text measurement", "For visual previews, PowerPoint with pywin32 on Windows or LibreOffice with pdftoppm"],
+      "provenance": "third-party-adapted",
+      "source_url": "https://github.com/xstongxue/best-skills/tree/f6d2d5233e1f4fa2d5fbedbcf16360e39fc63dd6/skills/pptgen-drawio",
+      "source_revision": "f6d2d5233e1f4fa2d5fbedbcf16360e39fc63dd6",
+      "license_spdx": "Apache-2.0",
+      "notice_path": "NOTICE.md"
+    },
+    {
       "name": "github-project-release",
       "category": "Operations & Release",
       "description": "Prepare a clean GitHub project repository with publication audits and controlled release workflows.",

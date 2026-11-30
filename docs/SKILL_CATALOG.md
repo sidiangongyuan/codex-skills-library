@@ -278,6 +278,20 @@ Turn a paper into an editable PPTX talk with the paper's own figures and tables,
 $paper-ppt Make a 15-minute conference talk from this paper's LaTeX source: English slides with a Chinese line under each title and Chinese takeaways, the paper's own figures with every panel explained, step pages for reveals, and timed speaker notes.
 ```
 
+### [`pptgen-drawio`](../skills/pptgen-drawio)
+
+Create editable Draw.io and PowerPoint slides for grant proposals, thesis defenses, and research briefings. Check Chinese text wrapping and overflow in the exported deck.
+
+- Tags: `drawio`, `pptx`, `grant-proposals`, `thesis-defense`, `cjk`
+- Requirements: Python 3 with drawio2pptx (tested with 0.0.7), python-pptx and Pillow; Installed fonts matching the Chinese labels for text measurement; For visual previews, PowerPoint with pywin32 on Windows or LibreOffice with pdftoppm
+- Provenance: `third-party-adapted`
+- Source: [pinned source `f6d2d5233e1f`](https://github.com/xstongxue/best-skills/tree/f6d2d5233e1f4fa2d5fbedbcf16360e39fc63dd6/skills/pptgen-drawio)
+- License: `Apache-2.0`; see [notice](../NOTICE.md)
+
+```text
+$pptgen-drawio Turn these research objectives into one technical roadmap slide for a grant proposal. Deliver editable .drawio and .pptx files and check the Chinese labels for overflow.
+```
+
 ## Operations & Release
 
 ### [`github-project-release`](../skills/github-project-release)

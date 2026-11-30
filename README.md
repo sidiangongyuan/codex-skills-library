@@ -24,7 +24,7 @@
   <a href="assets/readme-overview.svg"><img src="assets/readme-overview.svg" width="100%" alt="A task moves through an installed skill and Codex checkpoints to an inspectable result"></a>
 </p>
 
-Codex Skills Library collects 20 installable workflows distilled from repeated
+Codex Skills Library collects 21 installable workflows distilled from repeated
 research, software, and technical operations work. A skill is closer to a
 lightweight SOP than a prompt: it tells Codex what to inspect, which checkpoints
 matter, what artifact to leave behind, and when to stop for a human decision.
@@ -112,7 +112,7 @@ $app-bug-forensics Trace this intermittent timeout from the visible symptom thro
 A useful result should distinguish observations from hypotheses, identify the
 failing boundary, and leave behind a focused regression check.
 
-There is no need to install all 20 skills. Replace `experiment-planner` with any
+There is no need to install all 21 skills. Replace `experiment-planner` with any
 name in the [catalog](#browse-by-goal). The installed skill is available on the
 next turn. Review its `SKILL.md`, `LICENSE`, requirements, and provenance before
 using it in a sensitive environment. See the
@@ -228,6 +228,7 @@ the generated [full skill catalog](docs/SKILL_CATALOG.md).
 | Figures & Tables | [`paper-schematics`](skills/paper-schematics) | Draw paper teasers, method overviews, motivation and module figures in TikZ with a per-paper visual vocabulary, print-size audits, and independent review. |
 | Paper Communication | [`paper-share-html`](skills/paper-share-html) | Create source-grounded, responsive paper presentations with readable PDF-extracted tables, varied explanatory diagrams, optional presenter-paced reveals, and live-talk browser QA. |
 | Paper Communication | [`paper-ppt`](skills/paper-ppt) | Turn a paper into an editable PPTX talk with the paper's own figures and tables, a stated talk logic, every figure panel explained, one takeaway per page, step-page reveals, timed speaker notes, and independent review. |
+| Paper Communication | [`pptgen-drawio`](skills/pptgen-drawio) | Create editable Draw.io and PowerPoint slides for grant proposals, thesis defenses, and research briefings. Check Chinese text wrapping and overflow in the exported deck. |
 | Operations & Release | [`github-project-release`](skills/github-project-release) | Prepare a clean GitHub project repository with publication audits and controlled release workflows. |
 | Operations & Release | [`codex-session-restore`](skills/codex-session-restore) | Diagnose and restore active Codex Desktop sidebar sessions after provider switches without changing authentication. |
 

@@ -87,6 +87,30 @@ class ValidatorTests(unittest.TestCase):
         )
         self.assertEqual(validate.validate_repository(self.root), [])
 
+    def test_vendored_skill_keeps_its_pinned_upstream_license(self) -> None:
+        name = "pptgen-drawio"
+        revision = validate.KNOWN_PINS[name]
+        document = json.loads((self.root / "skills.json").read_text(encoding="utf-8"))
+        item = document["skills"][0]
+        item.update(
+            name=name,
+            path=f"skills/{name}",
+            example_prompt=f"${name} Make a technical roadmap.",
+            provenance="third-party-adapted",
+            source_url=f"https://github.com/xstongxue/best-skills/tree/{revision}/skills/{name}",
+            source_revision=revision,
+        )
+        (self.root / "NOTICE.md").write_text(name, encoding="utf-8")
+        for license_id in ("Apache-2.0", "MIT"):
+            with self.subTest(license_id=license_id):
+                item["license_spdx"] = license_id
+                errors: list[str] = []
+                validate._validate_catalog_item(item, 0, self.root, {}, errors)
+                if license_id == "Apache-2.0":
+                    self.assertEqual(errors, [])
+                else:
+                    self.assertTrue(any("must be Apache-2.0" in e for e in errors))
+
     def test_missing_license_and_broken_link_are_reported(self) -> None:
         (self.root / "skills" / "demo-skill" / "LICENSE").unlink()
         with (self.root / "README.md").open("a", encoding="utf-8") as stream:

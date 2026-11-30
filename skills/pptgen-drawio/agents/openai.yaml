@@ -1,0 +1,7 @@
+interface:
+  display_name: "Draw.io 科研绘图与答辩 PPT"
+  short_description: "生成可逐框编辑的研究路线图与答辩幻灯片，检查中文文字溢出"
+  default_prompt: "使用 $pptgen-drawio 将我的研究目标画成一页基金技术路线图，交付可编辑的 .drawio 和 .pptx，检查中文标签的换行与溢出。"
+
+policy:
+  allow_implicit_invocation: true
