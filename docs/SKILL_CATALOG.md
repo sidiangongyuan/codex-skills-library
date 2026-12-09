@@ -236,16 +236,16 @@ $paper-visual-craft Redesign this ablation table so reviewers can scan the main 
 
 ### [`paper-schematics`](../skills/paper-schematics)
 
-Draw paper teasers, method overviews, motivation and module figures in TikZ with a per-paper visual vocabulary, print-size audits, and independent review.
+Draw paper teasers, method overviews, motivation and module figures as editable PowerPoint slides of native shapes (TikZ on request) with a per-paper visual vocabulary, print-size audits, and independent review.
 
-- Tags: `paper-figures`, `tikz`, `diagram`, `teaser`, `architecture`
-- Requirements: pdflatex with TikZ, pgfplots, helvet, sansmath and fontawesome5; Python 3 with pymupdf and Pillow; pdftoppm from poppler-utils
+- Tags: `paper-figures`, `pptx`, `tikz`, `diagram`, `teaser`, `architecture`
+- Requirements: Node.js 18+ and npm (PPT route; pptxgenjs is installed from the bundled lockfile); LibreOffice (soffice) for the PDF export of PPT figures; TeX Gyre Termes and Liberation Serif fonts; pdflatex with TikZ, pgfplots, helvet, sansmath and fontawesome5 (TikZ route); Python 3 with pymupdf, Pillow and lxml; pdftoppm and pdffonts from poppler-utils
 - Provenance: `adapter`
 - Source: [source map](../skills/paper-schematics/references/source-map.md)
 - License: `MIT`; see [notice](../NOTICE.md)
 
 ```text
-$paper-schematics Draw the method overview figure for this paper in TikZ and fit it into the two-column layout.
+$paper-schematics Draw the method overview figure for this paper as an editable PowerPoint slide and fit it into the two-column layout.
 ```
 
 ## Paper Communication

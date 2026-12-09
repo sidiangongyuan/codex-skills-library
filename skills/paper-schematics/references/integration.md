@@ -10,15 +10,22 @@
   `\twocolumn[{\renewcommand\twocolumn[1][]{#1}\maketitle\begin{center}...\end{center}}]`);
   follow what the paper already does.
 
-- Source: `paper/figures/src/<name>.tex` (standalone class, `\input{vocab}`), images in
-  `paper/figures/src/img/`.
-- Output: compile in `src/`, copy the PDF to `paper/figures/<name>.pdf`; the paper includes it
+- Source, PPT route: `paper/figures/src/<name>.js` (draws with `vocab.js`) in a folder that
+  holds the toolkit's `node_modules`; its build writes `<outdir>/fig.pptx` and `<outdir>/fig.pdf`.
+  The paper includes the exported PDF; the `.pptx` is kept next to the source as the editable
+  version the author opens and changes.
+- Source, TikZ route: `paper/figures/src/<name>.tex` (standalone class, `\input{vocab}`).
+- Images in `paper/figures/src/img/`.
+- Output: copy the figure's PDF to `paper/figures/<name>.pdf`; the paper includes it
   with `\includegraphics[width=\textwidth]{figures/<name>.pdf}` (or `\columnwidth`). The
   canvas is already at that width, so the include does not rescale it by more than 2%.
-- The source in `src/` is the figure's single source of truth; the PDF in `figures/` is its
-  build output. Back up the previous source and PDF before a revision starts (Stage 0 of a
+- The source in `src/` (`.js` or `.tex`) is the figure's single source of truth; the PDF in
+  `figures/` and the `.pptx` are its build outputs. If the author edits the `.pptx` by hand,
+  port the change back into the source before the next build, or the build overwrites it. Back up the previous source and PDF before a revision starts (Stage 0 of a
   revision), outside the paper tree or in a dated folder.
-- Keep the 600-dpi tiles out of the paper repository (`--audit-dir` to a scratch folder).
+- Keep the 600-dpi tiles out of the paper repository: TikZ `--audit-dir` to a scratch folder;
+  PPT, give `build.sh` an output folder outside the repository (or one listed in `.gitignore`)
+  and copy `fig.pptx` and `fig.pdf` into the paper's figure folders.
 
 ## 2. Caption
 

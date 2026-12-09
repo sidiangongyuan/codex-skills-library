@@ -2,8 +2,11 @@
 
 ## 1. The vocabulary file (one per paper)
 
-Every schematic of a paper loads one file, `figures/src/vocab.tex`, and defines nothing of its
-own beyond layout constants and one-off geometry. Start from `vocab-template.tex`.
+Every schematic of a paper loads one file, `figures/src/vocab.js` (PPT route) or
+`figures/src/vocab.tex` (TikZ route), and defines nothing of its own beyond layout constants
+and one-off geometry. Start from `ppt/vocab-template.js` or `vocab-template.tex`. The steps
+below name TikZ macros and styles; on the PPT route each becomes a function or a constant of
+`vocab.js` (the template shows the pattern).
 
 Fill it in this order:
 

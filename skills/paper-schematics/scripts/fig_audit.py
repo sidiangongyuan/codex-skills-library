@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Mechanical audit of a one-page TikZ figure PDF (paths are sampled, not boxed).
+"""Mechanical audit of a one-page figure PDF, from TikZ or exported from PPT (paths are sampled, not boxed;
+fills are tested against their flattened outline, so a disc's bounding-box corners do not count as the disc).
 
   W  print width: the PDF page against --print-width-cm; every size below is scaled to print
   F  font sizes as printed: text below --floor, sub/superscripts below --script-floor
@@ -102,6 +103,69 @@ def sample(items, step=0.5):
     return pts
 
 
+def subpaths(items, step=0.5):
+    """The outline of a drawing as polylines, one per subpath: curves flattened (sampled every `step` pt, at least
+    8 segments per curve), rectangles and quads as their own closed polylines. A new subpath starts where an item
+    does not begin at the previous item's end."""
+    polys, cur, last = [], [], None
+    for it in items:
+        k = it[0]
+        if k in ('re', 'qu'):
+            if cur:
+                polys.append(cur); cur, last = [], None
+            polys.append(sample([it], step))
+            continue
+        start = it[1]
+        if last is not None and math.hypot(start.x - last[0], start.y - last[1]) > 0.01:
+            polys.append(cur); cur = []
+        pts = sample([it], step)
+        cur += pts if not cur else pts[1:]
+        last = (it[-1].x, it[-1].y)
+    if cur:
+        polys.append(cur)
+    return [q for q in polys if len(q) >= 2]
+
+
+def _seg_hits_rect(a, b, r):
+    """Liang-Barsky: does the segment a-b touch the rectangle r = (x0, y0, x1, y1)?"""
+    t0, t1 = 0.0, 1.0
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    for pp, q in ((-dx, a[0] - r[0]), (dx, r[2] - a[0]), (-dy, a[1] - r[1]), (dy, r[3] - a[1])):
+        if pp == 0:
+            if q < 0:
+                return False
+        else:
+            t = q / pp
+            if pp < 0:
+                t0 = max(t0, t)
+            else:
+                t1 = min(t1, t)
+            if t0 > t1:
+                return False
+    return True
+
+
+def _inside_fill(p, polys):
+    """Even-odd test of point p against the filled region bounded by the (implicitly closed) subpaths."""
+    c = False
+    for q in polys:
+        for i in range(len(q)):
+            a, b = q[i], q[i - 1]
+            if (a[1] > p[1]) != (b[1] > p[1]) and p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]:
+                c = not c
+    return c
+
+
+def fill_hits_rect(e, r):
+    """True when the filled region of path e (its real outline, not its bounding box) touches the rectangle r."""
+    polys = e['polys']
+    for q in polys:
+        for i in range(len(q)):
+            if _seg_hits_rect(q[i - 1], q[i], r):   # i = 0 closes the subpath
+                return True
+    return _inside_fill(((r[0] + r[2]) / 2, (r[1] + r[3]) / 2), polys)
+
+
 DESC = set('gjpqy(),;[]{}|Q')
 # ink extent of common symbols as (bottom, top) in em above the baseline
 SYM = {'.': (0.0, 0.1), ',': (-0.15, 0.1), ':': (0.0, 0.5), '\u00b7': (0.2, 0.35), '\u22c5': (0.2, 0.35),
@@ -112,7 +176,7 @@ for d in pg.get_drawings():
     r = d['rect']
     els.append(dict(kind='path', seq=d['seqno'], r=(r.x0, r.y0, r.x1, r.y1), type=d['type'], fill=d.get('fill'),
                     stroke=d.get('color'), lw=d.get('width') or 0, items=''.join(i[0] for i in d['items']),
-                    pts=sample(d['items']), dashes=d.get('dashes')))
+                    pts=sample(d['items']), polys=subpaths(d['items']), dashes=d.get('dashes')))
 for s in pg.get_texttrace():
     chars = [c for c in s['chars'] if chr(c[0]).strip()]
     if not chars:
@@ -236,7 +300,8 @@ for bd in badges:
 print('== O  later fills covering text or glyphs ==')
 for a in texts:
     for e in paths:
-        if e['seq'] > a['seq'] and e['fill'] is not None and overlap(e['r'], a['ink']) and W(e['r']) > 0.08 / CM:
+        if e['seq'] > a['seq'] and e['fill'] is not None and overlap(e['r'], a['ink']) and W(e['r']) > 0.08 / CM \
+                and fill_hits_rect(e, a['ink']):
             n += 1; print(f"  {desc(a)} [{fr(a['ink'])}] covered by later {desc(e)} [{fr(e['r'])}]"); break
 
 print('== T  text clearance ==')
@@ -262,7 +327,12 @@ for t in texts:
                     continue  # background, or far away
                 if contains(I, e['r'], 0.5) or W(e['r']) < 0.02 / CM:
                     continue
-                d = 0.0 if overlap(e['r'], I) else min(rdist(p, I) for p in e['pts']) if e['pts'] else 9
+                if not e['pts']:
+                    d = 9
+                elif overlap(e['r'], I) and fill_hits_rect(e, I):
+                    d = 0.0
+                else:
+                    d = min(rdist(p, I) for p in e['pts'])
             else:
                 if not e['pts'] or (e['stroke'] is not None and min(e['stroke'][:3]) > 0.88 and e['fill'] is None):
                     continue  # no geometry, or a light plot grid line

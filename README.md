@@ -190,7 +190,7 @@ legacy `--codex-home` compatibility, and troubleshooting.
   `paper-share-html` plans the visual story, refines the evidence, and prepares
   an audience-ready presentation. `paper-ppt` prepares the talk as an editable
   PowerPoint deck with step-page reveals and timed speaker notes. `paper-schematics`
-  draws the teaser and method overview in TikZ and fits them into the paper.
+  draws the teaser and method overview as editable PowerPoint slides (or in TikZ) and fits them into the paper.
 - **An application or open-source release**:
   `app-feature-craft` &rarr; `app-bug-forensics` &rarr;
   `app-release-readiness` builds the feature, traces failures to root cause,
@@ -225,7 +225,7 @@ the generated [full skill catalog](docs/SKILL_CATALOG.md).
 | Rebuttal & Author Response | [`rebuttal-response-skills`](skills/rebuttal-response-skills) | Run an evidence-grounded rebuttal lifecycle from exact concern mapping and approved experiments through reviewer-specific responses and blind final audits. |
 | Figures & Tables | [`paper-framework-figure-studio-pro`](skills/paper-framework-figure-studio-pro) | Plan source-grounded method, architecture, pipeline, system, and agent-workflow figures for CS and deep-learning papers. |
 | Figures & Tables | [`paper-visual-craft`](skills/paper-visual-craft) | Design, redraw, and validate publication-ready research figures and tables while preserving exact evidence. |
-| Figures & Tables | [`paper-schematics`](skills/paper-schematics) | Draw paper teasers, method overviews, motivation and module figures in TikZ with a per-paper visual vocabulary, print-size audits, and independent review. |
+| Figures & Tables | [`paper-schematics`](skills/paper-schematics) | Draw paper teasers, method overviews, motivation and module figures as editable PowerPoint slides of native shapes (TikZ on request) with a per-paper visual vocabulary, print-size audits, and independent review. |
 | Paper Communication | [`paper-share-html`](skills/paper-share-html) | Create source-grounded, responsive paper presentations with readable PDF-extracted tables, varied explanatory diagrams, optional presenter-paced reveals, and live-talk browser QA. |
 | Paper Communication | [`paper-ppt`](skills/paper-ppt) | Turn a paper into an editable PPTX talk with the paper's own figures and tables, a stated talk logic, every figure panel explained, one takeaway per page, step-page reveals, timed speaker notes, and independent review. |
 | Paper Communication | [`pptgen-drawio`](skills/pptgen-drawio) | Create editable Draw.io and PowerPoint slides for grant proposals, thesis defenses, and research briefings. Check Chinese text wrapping and overflow in the exported deck. |

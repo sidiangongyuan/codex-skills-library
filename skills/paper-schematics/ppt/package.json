@@ -1,0 +1,8 @@
+{
+  "name": "paper-schematics-ppt",
+  "private": true,
+  "description": "Dependencies of the paper-schematics PPT toolkit. Copy this file and package-lock.json into the paper's figure folder and run npm ci there; the skill folder keeps no node_modules.",
+  "dependencies": {
+    "pptxgenjs": "4.0.1"
+  }
+}

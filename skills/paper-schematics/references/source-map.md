@@ -1,7 +1,9 @@
 # Paper Schematics Source Map
 
 This skill is an original workflow distilled from a series of reviewed teaser and method-overview
-figures. The projects below informed specific ideas; none is vendored, installed or copied.
+figures. The projects below informed specific ideas; none is vendored, installed or copied. The PPT
+toolkit in `ppt/` is original code; it depends on pptxgenjs (MIT), which `npm ci` installs from
+the bundled lockfile into the user's figure folder.
 
 | Source | Pinned commit | Reference paths | Use in this skill | Not adopted |
 |---|---:|---|---|---|

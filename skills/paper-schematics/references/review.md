@@ -1,15 +1,21 @@
 # Audit and review
 
-## 1. Mechanical audit (`scripts/build_fig.sh`)
+## 1. Mechanical audit (`ppt/build.sh` or `scripts/build_fig.sh`)
 
 ```
-scripts/build_fig.sh figures/src/fig.tex --width-cm 17.46 [--vocab figures/src/vocab.tex]
+sh <skill>/ppt/build.sh fig.js <outdir> --width-cm 17.46 --vocab vocab.js            # PPT route
+scripts/build_fig.sh figures/src/fig.tex --width-cm 17.46 [--vocab figures/src/vocab.tex]   # TikZ route
 ```
 
 Exit 0: no findings. Exit 1: findings to look at. Exit 2: the build or the environment failed,
 or the figure is scaled by more than 2% at the given print width; nothing is finished until
-this is fixed. Outputs: `fig.pdf`, `fig_preview.png` (220 dpi), `audit/<tag>_r?c?.png` (600-dpi
-tiles) and `audit/<tag>.audit.txt`.
+this is fixed. Both routes run `scripts/fig_audit.py` on the figure's PDF (the table below).
+TikZ outputs: `fig.pdf`, `fig_preview.png` (220 dpi), `audit/<tag>_r?c?.png` (600-dpi tiles),
+`audit/<tag>.audit.txt`. PPT outputs (in `<outdir>`): `fig.pptx`, `fig.pdf`, `preview.png`,
+`tiles/`, `audit.txt`, plus the PPT checks: `liberation/` (the second render with
+PowerPoint's widths), `scripts.txt` (how far each sub- and superscript moved between the two
+renders; anything over 0.01 cm is off its letter) and `baseline.txt` (baseline error per text
+size); arrows with a too-short last segment print as `CHECKS` in the build log.
 
 | Section | Finds | Usual cause and fix |
 |---|---|---|
@@ -27,7 +33,9 @@ explained in the delivery report.
 
 ## 2. Look at the tiles
 
-Open every 600-dpi tile, not only the preview. Mistakes that two careful readers missed at
+Open every 600-dpi tile, not only the preview. On the PPT route also open the Liberation Serif
+render at the places with sub- and superscripts and right-anchored labels; the author sees that
+version in PowerPoint or WPS. Mistakes that two careful readers missed at
 preview resolution in the reference figures: a trajectory fan drawn outside its box, a step badge
 half hidden by a panel edge, labels at 4.6 pt. For each tile check: clipped or overlapping
 glyphs, arrows that end short or overshoot, labels touching lines, uneven gaps in repeated
@@ -60,9 +68,12 @@ marker):
 ```
 Figure: <name>, version <tag>. Print width <W> cm.
 Material: preview <path>, tiles <paths>, PDF <path>, rendered paper page <path> (pass 3).
+  PPT route, also: the .pptx <path>; the Liberation Serif render <path> with a side-by-side crop of
+  every place with sub- or superscripts (paper font above, Liberation below); a grid overlay of the
+  preview (ppt/grid_overlay.py: 0.5 cm grid plus the figure's own columns and rows).
 Claim: <one sentence>. Devices: <list>. Hero element: <what>.
 Facts the figure must match: F1 ... Fn (with section numbers).
-Vocabulary: <path to vocab.tex> (roles, glyphs, line types).
+Vocabulary: <path to vocab.js or vocab.tex> (roles, glyphs, line types).
 Draft caption: <text>.
 Audit: <remaining findings and why they are intended>.
 Pass <1|2|3> only:
