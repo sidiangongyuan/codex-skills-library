@@ -170,8 +170,8 @@ python scripts/install.py \
 - **方法图、表格和组会分享**：
   `paper-framework-figure-studio-pro` &rarr; `paper-visual-craft` &rarr;
   `paper-share-html`，先规划视觉叙事，再完善证据表达和演示页面。需要可编辑的
-  PPT 报告时用 `paper-ppt`，它按分步页呈现内容，并为每页写好讲稿和用时。要直接用 TikZ
-  画出 teaser 或方法总览图并放进论文时，用 `paper-schematics`。
+  PPT 报告时用 `paper-ppt`，它按分步页呈现内容，并为每页写好讲稿和用时。要画出 teaser 或方法总览图并放进论文时，
+  用 `paper-schematics`，默认画成可编辑的 PPT，也支持 TikZ。
 - **应用开发或开源发布**：
   `app-feature-craft` &rarr; `app-bug-forensics` &rarr;
   `app-release-readiness`，完成开发、定位根因，并核验真正发布出去的产物。
@@ -197,7 +197,7 @@ python scripts/install.py \
 | 收到正式 reviews 后组织证据、起草回复并执行盲审 | [`rebuttal-response-skills`](skills/rebuttal-response-skills) |
 | 规划论文方法、架构和流程总览图 | [`paper-framework-figure-studio-pro`](skills/paper-framework-figure-studio-pro) |
 | 设计并验证论文图表 | [`paper-visual-craft`](skills/paper-visual-craft) |
-| 用 TikZ 画论文 teaser、方法总览图和示意图，按印刷尺寸审查并独立评审 | [`paper-schematics`](skills/paper-schematics) |
+| 画论文 teaser、方法总览图和示意图（默认可编辑 PPT，也支持 TikZ），按印刷尺寸审查并独立评审 | [`paper-schematics`](skills/paper-schematics) |
 | 制作表格清晰、可按演讲节奏呈现的论文分享 HTML | [`paper-share-html`](skills/paper-share-html) |
 | 把论文做成可编辑的 PPT 报告：讲解逻辑清楚、每个子图都讲到、分步页与计时讲稿 | [`paper-ppt`](skills/paper-ppt) |
 | 绘制基金技术路线图或答辩 PPT，交付可编辑的 Draw.io 和 PowerPoint 并检查中文溢出 | [`pptgen-drawio`](skills/pptgen-drawio) |

@@ -58,10 +58,12 @@ agent and short-loop experimentation projects. Its pinned reference map lives
 in `skills/experiment-planner/references/source-map.md`; those projects are not
 vendored or installed by this library.
 
-`paper-schematics` is a locally maintained adapter: an original TikZ figure workflow informed
+`paper-schematics` is a locally maintained adapter: an original figure workflow (editable
+PowerPoint slides by default, TikZ on request) informed
 by figure-skill projects listed with pinned revisions in
 `skills/paper-schematics/references/source-map.md`. Those projects are not vendored or
-installed by this library, and no reference figures or datasets are bundled.
+installed by this library, and no reference figures or datasets are bundled. Its PPT toolkit
+installs pptxgenjs (MIT) with npm from the bundled lockfile; no third-party code is vendored.
 
 `paper-framework-figure-studio-pro` is a lightweight local adapter informed by
 [`c-narcissus/paper-framework-figure-studio-pro@426d74b`](https://github.com/c-narcissus/paper-framework-figure-studio-pro/tree/426d74b18852aaf8e4307997ff47b8c3b6089f14).
