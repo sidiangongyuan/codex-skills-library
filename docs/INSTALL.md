@@ -74,20 +74,20 @@ Repeat `--skill` for each selection:
 python scripts/install.py \
   --skill experiment-planner \
   --skill research-evidence \
-  --skill paper-writing \
+  --skill paper-core-sections \
   --dry-run
 
 python scripts/install.py \
   --skill experiment-planner \
   --skill research-evidence \
-  --skill paper-writing
+  --skill paper-core-sections
 ```
 
 PowerShell accepts the same arguments on one line:
 
 ```powershell
-python scripts/install.py --skill experiment-planner --skill research-evidence --skill paper-writing --dry-run
-python scripts/install.py --skill experiment-planner --skill research-evidence --skill paper-writing
+python scripts/install.py --skill experiment-planner --skill research-evidence --skill paper-core-sections --dry-run
+python scripts/install.py --skill experiment-planner --skill research-evidence --skill paper-core-sections
 ```
 
 Use exact catalog names. If any requested name is unknown or any source
@@ -113,13 +113,28 @@ It treats the value as a Codex home and targets its `skills` child directory,
 while printing a migration warning. New commands should use `--target` with
 the final skills directory instead.
 
+## Upgrading an existing library
+
+| Previous entry | Current entry |
+|---|---|
+| `paper-writing`, `paper-section-playbook`, `paper-refinement-skills` | `paper-core-sections` for writing and consistency |
+| `paper-framework-figure-studio-pro` | `paper-schematics` for both planning and drawing |
+| `codex-session-restore`, `design-taste-frontend`, `ui-ux-pro-max` | Retired from the catalog. Previous versions remain in Git history. |
+
+The installer leaves older directory names in place. Install the current entries,
+check local customizations and back up any work you want to keep. Move superseded
+folders outside the discovery directories to avoid duplicate suggestions.
+Review changes before replacing an existing `paper-schematics` directory.
+The optional [exemplar bank](../skills/paper-core-sections/NOTICE.md#optional-exemplar-bank)
+can live outside the install target.
+
 ## Existing skills and replacement
 
 An existing destination is skipped by default. Preview before replacing it:
 
 ```bash
-python scripts/install.py --skill ui-ux-pro-max --replace --dry-run
-python scripts/install.py --skill ui-ux-pro-max --replace
+python scripts/install.py --skill paper-schematics --replace --dry-run
+python scripts/install.py --skill paper-schematics --replace
 ```
 
 Replacement is restricted to an exact skill-name child of the selected target

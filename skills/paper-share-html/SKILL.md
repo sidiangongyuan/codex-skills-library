@@ -1,6 +1,6 @@
 ---
 name: paper-share-html
-description: Create or revise audience-ready HTML paper presentations for lab meetings and journal clubs. Use when Codex needs source-grounded figures and tables, a fluent live-talk narrative, verified quotations, varied explanatory diagrams, presenter-paced reveals, or browser QA for evidence fidelity, interaction, responsive layout, and print.
+description: Create or revise a local HTML paper presentation for lab meetings and journal clubs, including source figures, narration and browser checks.
 license: MIT
 ---
 
@@ -9,6 +9,13 @@ license: MIT
 Build a source-grounded paper presentation that works as a live talk first and
 as a readable static page second. Keep the narrative audience-facing: the page
 must present the research, not explain the editing process to the requester.
+
+## Scope
+
+For a local edit, inspect the changed slides and their source evidence. Recheck
+affected layouts, navigation and exports. Reserve the full brief, package creation,
+all-slide walkthrough and viewport matrix for new decks or changes to shared layout
+or navigation. Honor restricted sources and the requested write scope.
 
 ## Read First
 
@@ -37,18 +44,10 @@ Never reconstruct missing citation metadata from memory. If verification is
 not possible, mark it as unverified in working notes and omit it from the
 audience-facing page rather than guessing.
 
-### 2. Ask one compact intake
+### 2. Match the audience
 
-After inspecting the supplied material, use `request_user_input` or the
-available equivalent when the answers are not already known. Ask at most three
-questions in one intake:
-
-1. audience and talk duration;
-2. emphasis: balanced, method, results, or critical discussion;
-3. delivery language.
-
-Offer concrete choices and put the recommended choice first. If the tool is
-unavailable or the user does not answer, use these defaults:
+Use the known audience, duration, emphasis and language. Ask only when the answer
+would materially change the talk. For unspecified details, use these defaults.
 
 - cross-disciplinary research group;
 - 15-20 minutes;

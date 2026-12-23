@@ -1,6 +1,6 @@
 ---
 name: paper-visual-craft
-description: Use when designing, redrawing, or validating research-paper figures and tables, including Matplotlib plots, LaTeX tables, benchmarks, captions, legends, annotations, color, and typography. Preserves exact evidence and checks rendered PDFs for clipping, overlap, and readability.
+description: Design, polish and verify data plots, result grids, LaTeX tables, legends and rendered paper layouts. Use paper-schematics for drawing teasers and method diagrams.
 license: MIT
 ---
 
@@ -8,12 +8,11 @@ license: MIT
 
 ## Routing Boundary
 
-- Use `$paper-framework-figure-studio-pro` first for source-grounded framework
-  figure, method overview, architecture diagram, pipeline/process figure,
-  system/data-flow figure, mechanism schematic, or agent workflow planning.
-- Return to `$paper-visual-craft` for final figure/table polish, Matplotlib or
-  LaTeX edits, captions, color/typography cleanup, and rendered PDF/PNG
-  validation.
+- Use `paper-schematics` for diagram planning and drawing. Work directly on data plots,
+  tables and layout fixes here.
+- For a new figure, combine layout and factual checks into one authorized independent review.
+  Count a review already arranged by another applicable workflow. Check small edits yourself.
+  Respect read-only, preview-only and exact-output requests.
 
 ## Incremental Maintenance
 
@@ -130,7 +129,6 @@ license: MIT
   otherwise keep a unified wide table when it preserves scanability. If the
   user explicitly allows `resizebox` and horizontal scanning is the core value,
   prefer one coherent shrunken table over two panels.
-- Always compile and render-check dense table pages after LaTeX edits, especially when adding cell-level color or rank cues.
 - When a result is not ready, reserve the accepted row/column structure with the
   project's explicit missing-value schema only if the experiment is part of the
   paper story. Do not expose internal completion status in the caption or

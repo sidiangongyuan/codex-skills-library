@@ -56,46 +56,25 @@ headings, from earlier redesign rounds:
 
 Keep what works; say so in the critique, so the redesign does not lose it.
 
-## 4. The independent reviewer
+## 4. Independent review
 
-Any fresh-context reviewer that did not draw the figure: another agent CLI or a
-new subagent. Choose by availability and by the project's rule on what may leave the machine
-(unpublished results and figures stay local unless the project allows a given reviewer).
+For a new diagram at final size, ask one independent reader to check the figure once.
+Choose a reader who did not draw it. Follow the user's allowed inputs, delivery format
+and privacy requirements. Use an existing eligible review when available. State any gap
+if the independent review cannot be arranged. Preview-only work and small local edits
+normally need only the author's requested checks and your own verification.
 
-Brief (write it to a file the reviewer can read; ask for a written reply file and a done
-marker):
+Provide the permitted preview, print width, caption, source facts and rendered page
+when available. Include only the tiles or PowerPoint comparison renders needed to
+resolve details. Ask the reviewer to identify each issue by location and impact.
 
-```
-Figure: <name>, version <tag>. Print width <W> cm.
-Material: preview <path>, tiles <paths>, PDF <path>, rendered paper page <path> (pass 3).
-  PPT route, also: the .pptx <path>; the Liberation Serif render <path> with a side-by-side crop of
-  every place with sub- or superscripts (paper font above, Liberation below); a grid overlay of the
-  preview (ppt/grid_overlay.py: 0.5 cm grid plus the figure's own columns and rows).
-Claim: <one sentence>. Devices: <list>. Hero element: <what>.
-Facts the figure must match: F1 ... Fn (with section numbers).
-Vocabulary: <path to vocab.js or vocab.tex> (roles, glyphs, line types).
-Draft caption: <text>.
-Audit: <remaining findings and why they are intended>.
-Pass <1|2|3> only:
-  1 layout - does the eye reach the hero first; reading order; empty areas; alignment;
-    deletion test; anything a glyph could replace.
-  2 accuracy - every element, arrow direction, label, symbol and number against the facts.
-  3 print - on the paper page: type size, line weights, greyscale, caption matches figure.
-Answer ACCEPT or a numbered list of items, each with the tile or coordinates.
-```
+- Can a reader find the main point, follow the intended order and interpret the key
+  across all panels?
+- Does each connection, symbol, label and number agree with the supplied evidence?
+- Are labels, line weights, colors, subscripts and superscripts legible at print size?
+  Does the caption describe what appears on the page?
 
-For Stage 3, give the reviewer the two layout drafts with the claim and the deletion test and
-ask for a choice with reasons.
+## 5. Finish
 
-Passes 1 and 2 run in Stage 5; pass 3 runs in Stage 6, once the figure is on the compiled page.
-Run passes in order; a later pass starts after the earlier one is accepted. Repeat a pass after
-substantive changes, at most three rounds per pass; then deliver with the open items listed.
-The author's rules (taste-log.md) and the hard rules outrank reviewer requests: decline a
-request that would break one and report it. A fork of the drawing agent is not independent.
-Record the reviewer's name, the passes and the verdicts for the delivery report.
-
-## 5. Finished
-
-Finished when the audit has no unexplained finding, every tile was checked, the reviewer
-accepted all three passes (or a pass reached its three-round cap and its open items are listed
-for the author), and the figure sits on the paper page at 100% within the page limit.
+Resolve applicable findings, verify the affected region and list remaining limits.
+Check page fit for a manuscript integration. Report which checks were independent.

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Research Paper Writing"
+  short_description: "Draft and revise papers, from title to appendix"
+  default_prompt: "Use $paper-core-sections to revise the requested passage using the approved evidence and preserve its intended meaning."
+policy:
+  allow_implicit_invocation: true

@@ -6,9 +6,8 @@ artifact.
 
 ## Entry Modes and Continuations
 
-- For a substantial new exploration or design, fill the complete 19-field
-  matrix below after the claim and baseline are clear. A small new pilot needs
-  only the question, comparison, protocol plus budget, endpoint, and decision.
+- For a substantial study, use only the fields relevant to the decision. A pilot needs
+  only a question, comparison, protocol, budget, endpoint and interpretation.
 - For approved execution, load the latest plan and pass receipt when available.
   Reuse
   still-valid claims, controls, metrics, protocol, seed, budget, and decisions.
@@ -23,7 +22,7 @@ artifact.
 
 ## Matrix Fields
 
-| Field | Required content |
+| Field | Content when applicable |
 |---|---|
 | `research question` | The exact question the experiment answers. |
 | `core hypothesis` | The smallest falsifiable claim. |
@@ -37,8 +36,8 @@ artifact.
 | `expected signal` | What pattern would count as success, including the metric, artifact, or qualitative cue. |
 | `failure modes` | How the idea could fail, including dataset leakage, weak baseline, noisy metric, or implementation artifact. |
 | `diagnostic checks` | Checks that separate mechanism from bugs, protocol mismatch, or confounds. |
-| `follow-up experiments` | Main result, ablation, robustness, efficiency, qualitative, and failure-analysis runs after pilot success. |
-| `subagent/task ownership` | Explorer/worker split, write scopes, and which tasks stay with the main session. |
+| `follow-up experiments` | Only explicitly requested arms and authorized dependencies. |
+| `subagent/task ownership` | If delegated, identify the operator, write scope and handoff. |
 | `compute/resource assumptions` | GPU count, expected runtime, data availability, seed policy, and storage constraints when known. |
 | `seed policy` | One fixed seed by default. Mark multi-seed or repeated-seed runs as not scheduled unless the user explicitly requests them. |
 | `success gate` | The explicit condition for moving from pilot to full experiment. |
@@ -60,16 +59,16 @@ artifact.
    manuscript writing is in scope; otherwise use the existing planning artifact
    or create `experiment-plan.md` only when a saved execution artifact is
    requested. In-chat planning does not mutate files by default.
-6. Define the pilot experiment and success gate.
-7. Define smoke checks: command starts, config resolves, data loads, first
-   batch/output looks plausible, and generated test artifacts can be removed.
-8. Only after smoke passes, define the minimum sufficient full runs.
+6. Define a pilot when the task calls for one. Apply only agreed acceptance criteria.
+7. For a new or changed path, choose the smallest useful check the task permits.
+8. Reuse prior receipts. A direct formal run can proceed without a separate smoke test
+   unless the current contract requires one.
 9. Prioritize validation by impact, reuse unchanged passing checks and receipts,
    and do not add endless CPU gates before a feasible authorized GPU pilot.
    Inspect early full-run samples/logs/artifacts, then stop continuous
    monitoring unless the user asks for ongoing monitoring.
 10. After results finish, interpret against the frozen claim before planning
-   paper writing or additional ablations.
+   any authorized follow-up.
 
 ## Result Contract Rules
 
@@ -89,8 +88,8 @@ artifact.
   evaluation only. Keep the resource and time budget honest; a paper TODO,
   small margin, low cost, idle GPU, reviewer expectation, or venue norm does
   not authorize expansion.
-- If an unrequested auxiliary experiment could matter, note it only as an unrun
-  option or limitation; keep it out of the active matrix and execution queue.
+- State evidence limits directly. Only propose additional seeds, repeated seeds
+  or auxiliary runs when explicitly requested.
 - Freeze the acceptance rule, primary metric, comparison, and claim boundary
   before inspecting outcomes. Never weaken a gate or redefine the baseline
   after seeing a result.

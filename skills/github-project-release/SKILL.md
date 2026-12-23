@@ -1,6 +1,6 @@
 ---
 name: github-project-release
-description: Use when preparing or publishing a local project as a clean GitHub repository. Covers new repositories, private staging releases, public README cleanup, updates to existing remotes, and research-code packaging without datasets, checkpoints, papers, or generated artifacts.
+description: Prepare or audit a clean research-code release, publication README or approved GitHub update. Skip ordinary repository edits.
 license: MIT
 ---
 
@@ -10,6 +10,11 @@ Turn a local project into a clean GitHub repository that is safe to make public 
 research-code release behavior: clean copy first, private GitHub repo first, audit before push.
 
 ## Workflow
+
+Choose only the steps authorized by the request. A local review, packaging task or README
+edit ends with the requested local deliverable. Check remote credentials only for relevant
+remote work. Create a repository or push only with authorization covering that destination
+and visibility, including private repositories. Preserve an existing publication approval.
 
 1. Inspect the source project before copying.
    - Identify the runnable entrypoints, key configs, curated figures/tables, license, citation files,

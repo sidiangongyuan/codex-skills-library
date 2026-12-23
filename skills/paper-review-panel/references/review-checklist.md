@@ -55,11 +55,9 @@ close to submission.
 - Does every delta name its reference and make the sign convention clear?
 - Are sample counts, splits, and checkpoint policies consistent?
 - Are ablations tied to the main mechanism?
-- Are confidence intervals, paired comparisons, or stratified analyses used
-  when small deltas drive the conclusion?
+- Does the wording reflect the size and scope of the measured gain?
 - Are command/class imbalance and metric disagreement handled explicitly?
-- Is repeated-seed evidence requested only when variance could change the main
-  claim, rather than mechanically for an expensive training task?
+- Do the comparisons use the agreed seed, budget, population and checkpoint policy?
 - If the draft uses `--`, are those cells treated only as planned structure,
   with no result claim inferred from them?
 

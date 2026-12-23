@@ -102,15 +102,8 @@ state, APIs or persistence, tests, and verification:
 $app-feature-craft Implement this user-visible feature end to end. Follow the existing architecture and design system, cover all expected states, preserve recoverability, add focused tests, and verify the real workflow.
 ```
 
-Use `$ui-ux-pro-max` for a dedicated interaction and visual-quality pass:
-
-```text
-$ui-ux-pro-max Review this operational dashboard for information hierarchy, density, accessibility, responsive behavior, typography, interaction states, and consistency with the existing product.
-```
-
-These skills can be used before implementation to define behavior or after
-implementation to audit the result. A UI review should produce actionable
-changes tied to the actual interface, not a generic style checklist.
+Check the changed interface for keyboard access, legibility, responsive behavior
+and consistency with the existing product.
 
 ## Diagnose an application bug
 
@@ -157,29 +150,26 @@ Use one writing entrypoint, choosing the scope that matches the task. For sectio
 drafting or restructuring:
 
 ```text
-$paper-writing Revise this benchmark Introduction so the data contribution, its use, and its evaluation form a coherent argument. Preserve verified evidence and the benchmark-first focus.
+$paper-core-sections Revise this benchmark Introduction so the data contribution, its use, and its evaluation form a coherent argument. Preserve verified evidence and the benchmark-first focus.
 ```
 
 For a local clarity fix, keep the established argument:
 
 ```text
-$paper-writing Tighten this paragraph and its transition without changing the results or restructuring unrelated sections.
+$paper-core-sections Tighten this paragraph and its transition without changing the results or restructuring unrelated sections.
 ```
 
 For a manuscript-wide consistency check:
 
 ```text
-$paper-writing Check terminology, claim support, tables, captions, and appendix consistency throughout this manuscript. Report concrete issues; do not edit files yet.
+$paper-core-sections Check terminology, claim support, tables, captions, and appendix consistency throughout this manuscript. Report concrete issues; do not edit files yet.
 ```
 
 These are alternative modes, not a mandatory sequence. A review request does not
 authorize edits, and missing evidence does not authorize new experiments.
 
-The two retired writing entrypoints, `paper-section-playbook` and
-`paper-refinement-skills`, are replaced by `paper-writing` without compatibility
-aliases. Install the new skill and move the old installed folders outside your
-skill-discovery directories to avoid duplicate guidance. Their original versions
-remain recoverable from Git history.
+See [upgrading an existing library](INSTALL.md#upgrading-an-existing-library)
+if you have an older writing or diagram skill installed.
 
 ## Review a paper before submission
 
@@ -192,19 +182,27 @@ $paper-review-panel Run a top-conference-style panel review of this draft. Asses
 This skill ends with the independent review and revision priorities. After
 official reviews arrive, hand ownership to `$rebuttal-response-skills`.
 
-Plan a source-grounded method overview before drawing it:
+## Plan or draw a paper figure
+
+Use the same entry for discussion and drawing. A planning request stays in chat.
 
 ```text
-$paper-framework-figure-studio-pro Read the paper sources and plan a method overview figure. Identify the visual story, modules, data flow, training/inference distinction, labels, and unresolved assumptions; do not generate an image yet.
+$paper-schematics Read the paper sources and plan a method overview figure. Identify the visual story, modules, data flow, training/inference distinction, labels, and unresolved assumptions; do not generate an image yet.
 ```
 
-Use `$paper-visual-craft` for final figures, plots, and tables:
+For an editable figure, specify the source, output format and delivery boundary.
+
+```text
+$paper-schematics Draw the agreed method overview as an editable PowerPoint slide. Check it at print size and return the preview before changing the paper.
+```
+
+Use `$paper-visual-craft` for plots, data grids and tables.
 
 ```text
 $paper-visual-craft Redesign and validate these figures and tables for hierarchy, typography, color accessibility, caption alignment, evidence clarity, and rendered PDF legibility.
 ```
 
-Use `$paper-writing` in local-refinement mode only for the text that changed during
+Use `$paper-core-sections` in local-refinement mode only for the text that changed during
 the evidence and visual review.
 
 ## Prepare a rebuttal
@@ -289,19 +287,6 @@ Repository creation, visibility, pushes, releases, and deletion are external
 state changes. State the intended visibility and authorization explicitly. The
 handoff should report the repository URL, visibility, branch, commit SHA, audit
 result, and anything intentionally excluded.
-
-## Restore Codex Desktop sessions
-
-Use `$codex-session-restore` when non-archived tasks disappear from the sidebar,
-show provider-related errors, or cannot continue after a provider switch:
-
-```text
-$codex-session-restore Diagnose missing active Codex Desktop sessions after this provider change. Preserve archived sessions, authentication, and provider configuration; back up affected local state before any repair.
-```
-
-The skill is intentionally conservative. It should identify the active provider
-and local state, explain the mismatch, preserve unrelated sessions, and report
-the exact backup and repair performed.
 
 ## Composition guidelines
 

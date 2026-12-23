@@ -10,7 +10,7 @@ for licensing and provenance details.
 
 ### [`experiment-planner`](../skills/experiment-planner)
 
-Plan deep-learning and computer-science research ideas as claim-driven, pilot-first experiment matrices.
+Plan a research experiment, continue an approved study, or interpret results against a fixed protocol.
 
 - Tags: `research`, `experiments`, `deep-learning`, `planning`
 - Requirements: none beyond the tools needed for the task
@@ -56,7 +56,7 @@ $feishu-paper-reading Find the strongest five 3D world-model papers from the las
 
 ### [`search-first`](../skills/search-first)
 
-Search for maintained tools, libraries, skills, research, and proven patterns before building a custom solution.
+Compare local reuse, maintained dependencies and a small custom implementation before building a new capability.
 
 - Tags: `search`, `libraries`, `reuse`, `research`
 - Requirements: Network or repository search access
@@ -80,36 +80,6 @@ Interview a user one decision at a time to stress-test an underspecified plan or
 
 ```text
 $grill-me Stress-test this experiment plan before implementation begins.
-```
-
-## UI/UX & Product Design
-
-### [`design-taste-frontend`](../skills/design-taste-frontend)
-
-Infer a design language and build distinctive landing pages, portfolios, and redesigns with strict layout, motion, accessibility, and pre-flight checks.
-
-- Tags: `frontend`, `ui`, `visual-design`, `landing-pages`, `portfolios`
-- Requirements: A frontend project toolchain for implementation; Optional image generation and browser automation tools
-- Provenance: `third-party-adapted`
-- Source: [pinned source `e988add20dab`](https://github.com/Leonxlnx/taste-skill/blob/e988add20dab0fa97d7a76781c48961c8184288e/skills/taste-skill/SKILL.md)
-- License: `MIT`; see [notice](../NOTICE.md)
-
-```text
-$design-taste-frontend Redesign this portfolio so it feels intentional, distinctive, responsive, and production-ready rather than templated.
-```
-
-### [`ui-ux-pro-max`](../skills/ui-ux-pro-max)
-
-Design and review accessible web and mobile interfaces with a searchable UI/UX knowledge base.
-
-- Tags: `ui`, `ux`, `accessibility`, `frontend`, `design-system`
-- Requirements: Python 3 for the bundled design search scripts
-- Provenance: `third-party-adapted`
-- Source: [pinned source `232f201dfa3e`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/232f201dfa3ec3d74af5dff80ec61eb8144c7507)
-- License: `MIT`; see [notice](../NOTICE.md)
-
-```text
-$ui-ux-pro-max Review this settings dashboard for accessibility, spacing, typography, interaction states, and responsive layout.
 ```
 
 ## App Development & Release
@@ -158,25 +128,25 @@ $app-release-readiness Build and verify this Windows installer, then prepare the
 
 ## Paper Writing
 
-### [`paper-writing`](../skills/paper-writing)
+### [`paper-core-sections`](../skills/paper-core-sections)
 
-Draft sections, refine prose, and check manuscript-wide consistency while preserving the paper's focus and evidence boundaries.
+Draft and revise a manuscript from title to appendix, check claims against evidence, and verify consistency across sections.
 
-- Tags: `paper-writing`, `structure`, `editing`, `consistency`
-- Requirements: none beyond the tools needed for the task
-- Provenance: `original`
-- Source: original project work
-- License: `MIT`; see [notice](../NOTICE.md)
+- Tags: `manuscript`, `structure`, `editing`, `consistency`
+- Requirements: Python 3.10+ for optional prose checks; An authorized local example bank for optional exemplar search and overlap checks
+- Provenance: `third-party-adapted`
+- Source: [pinned source `b9eff99a2130`](https://github.com/gulucaptain/Best-Paper-Writing-Skill/tree/b9eff99a2130bea960ef1050eacf9f40cb792dd4/skills/bestpaper-writing)
+- License: `MIT AND CC-BY-4.0`; see [notice](../skills/paper-core-sections/NOTICE.md)
 
 ```text
-$paper-writing Revise this benchmark Introduction to connect the resource, its use, and the evidence without changing the results.
+$paper-core-sections Revise this benchmark Introduction to connect the resource, its use, and the evidence without changing the results.
 ```
 
 ## Paper Review & Readiness
 
 ### [`paper-review-panel`](../skills/paper-review-panel)
 
-Independently review a paper before submission, synthesize top-conference concerns, and identify decision-changing readiness risks without editing the manuscript.
+Independently review a manuscript, assess submission risk or recheck a revision within the permitted evidence.
 
 - Tags: `peer-review`, `paper`, `submission-readiness`, `risk-analysis`
 - Requirements: none beyond the tools needed for the task
@@ -206,23 +176,9 @@ $rebuttal-response-skills Map these exact reviews, build the evidence ledger, dr
 
 ## Figures & Tables
 
-### [`paper-framework-figure-studio-pro`](../skills/paper-framework-figure-studio-pro)
-
-Plan source-grounded method, architecture, pipeline, system, and agent-workflow figures for CS and deep-learning papers.
-
-- Tags: `paper-figures`, `architecture`, `diagram`, `deep-learning`
-- Requirements: none beyond the tools needed for the task
-- Provenance: `adapter`
-- Source: [pinned source `426d74b18852`](https://github.com/c-narcissus/paper-framework-figure-studio-pro/tree/426d74b18852aaf8e4307997ff47b8c3b6089f14)
-- License: `MIT`; see [notice](../NOTICE.md)
-
-```text
-$paper-framework-figure-studio-pro Plan a source-grounded method overview figure for this paper without generating images yet.
-```
-
 ### [`paper-visual-craft`](../skills/paper-visual-craft)
 
-Design, redraw, and validate publication-ready research figures and tables while preserving exact evidence.
+Design and verify data plots, result grids, tables, legends and rendered layouts against the source evidence.
 
 - Tags: `paper-figures`, `tables`, `visualization`, `latex`, `pdf`
 - Requirements: The plotting or LaTeX toolchain used by the source artifact; PDF rendering tools for visual verification
@@ -236,10 +192,10 @@ $paper-visual-craft Redesign this ablation table so reviewers can scan the main 
 
 ### [`paper-schematics`](../skills/paper-schematics)
 
-Draw paper teasers, method overviews, motivation and module figures as editable PowerPoint slides of native shapes (TikZ on request) with a per-paper visual vocabulary, print-size audits, and independent review.
+Plan paper diagrams in conversation or draw editable PowerPoint and TikZ figures with print-size checks and scoped review.
 
-- Tags: `paper-figures`, `pptx`, `tikz`, `diagram`, `teaser`, `architecture`
-- Requirements: Node.js 18+ and npm (PPT route; pptxgenjs is installed from the bundled lockfile); LibreOffice (soffice) for the PDF export of PPT figures; TeX Gyre Termes and Liberation Serif fonts; pdflatex with TikZ, pgfplots, helvet, sansmath and fontawesome5 (TikZ route); Python 3 with pymupdf, Pillow and lxml; pdftoppm and pdffonts from poppler-utils
+- Tags: `paper-figures`, `pptx`, `tikz`, `diagram`, `teaser`, `architecture`, `planning`
+- Requirements: Planning needs only the paper sources. Drawing requirements depend on the output format.; Node.js 18+ and npm (PPT route; pptxgenjs is installed from the bundled lockfile); LibreOffice (soffice) for the PDF export of PPT figures; TeX Gyre Termes and Liberation Serif fonts; pdflatex with TikZ, pgfplots, helvet, sansmath and fontawesome5 (TikZ route); Python 3 with pymupdf, Pillow and lxml; pdftoppm and pdffonts from poppler-utils
 - Provenance: `adapter`
 - Source: [source map](../skills/paper-schematics/references/source-map.md)
 - License: `MIT`; see [notice](../NOTICE.md)
@@ -306,18 +262,4 @@ Prepare a clean GitHub project repository with publication audits and controlled
 
 ```text
 $github-project-release Prepare this local project as a clean GitHub repository without datasets, checkpoints, or generated artifacts.
-```
-
-### [`codex-session-restore`](../skills/codex-session-restore)
-
-Diagnose and restore active Codex Desktop sidebar sessions after provider switches without changing authentication.
-
-- Tags: `codex`, `desktop`, `sessions`, `recovery`, `windows`
-- Requirements: Python 3 for the bundled recovery script; Local access to the Codex Desktop data directory
-- Provenance: `original`
-- Source: original project work
-- License: `MIT`; see [notice](../NOTICE.md)
-
-```text
-$codex-session-restore Diagnose missing non-archived sessions after a model-provider switch.
 ```

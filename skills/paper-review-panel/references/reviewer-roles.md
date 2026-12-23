@@ -11,8 +11,7 @@ yourself and keep the final output synthesized.
 - Separate critical, major, minor, and nit-level issues.
 - Distinguish what is actually wrong from what is unclear to a reviewer.
 - Do not assume missing evidence exists elsewhere unless the artifacts show it.
-- Do not propose new large experiments unless they are necessary to make the
-  main claim credible.
+- Identify evidence gaps and narrow claims. Keep unrequested experiments out of the review.
 - Do not edit files.
 
 ## Reviewer 1: Contribution, Novelty, Positioning
@@ -54,8 +53,8 @@ Focus on:
 - whether a delta has a named reference and sign convention;
 - ablations, controls, robustness diagnostics, and negative results;
 - leakage risks, checkpoint-selection risks, and unsupported causal claims;
-- whether repeated seeds are necessary for the claim given the observed margin,
-  expected variance, training cost, and venue requirements.
+- whether the agreed fixed seed, budget, evaluator and checkpoint policy match,
+  and whether the wording stays within the evidence.
 
 Prompt template:
 

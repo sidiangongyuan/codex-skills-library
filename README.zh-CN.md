@@ -24,7 +24,7 @@
   <a href="assets/readme-overview.svg"><img src="assets/readme-overview.svg" width="100%" alt="一个任务经过已安装的 skill 和 Codex 检查点，最终成为可检查的产物"></a>
 </p>
 
-Codex Skills Library 收录了 21 个从真实科研、软件开发和日常技术工作中反复打磨
+Codex Skills Library 收录了 17 个从真实科研、软件开发和日常技术工作中反复打磨
 出来的可安装工作流。这里的 skill 更像一份轻量 SOP，不是模型，也不是几句万能
 提示词：它会告诉 Codex 先看什么、在哪些节点检查、最后留下什么产物，以及什么
 时候必须停下来交给人判断。
@@ -32,13 +32,14 @@ Codex Skills Library 收录了 21 个从真实科研、软件开发和日常技�
 可以只装一项解决眼前问题，也可以把几项串成完整流程。每个可安装目录都把说明、
 依赖、许可证和来源放在一起，方便使用前检查。
 
-目前仍以科研和论文为主，但不是纯科研工具箱：
+这 17 项技能分为四组。
 
-- **科研与论文 · 10 项**：实验、证据、近期论文深读、写作、评审、rebuttal、
-  图表和分享。
-- **应用与 UI · 5 项**：产品设计、功能开发、故障定位和应用发布。
-- **通用方法 · 2 项**：把模糊方案问清楚，以及动手前先检索现成方案。
-- **GitHub 与 Codex 运维 · 2 项**：发布干净仓库，以及恢复 Codex Desktop 会话。
+- **科研与论文 · 11 项** 涵盖实验、证据、论文深读、写作、评审、审稿回复、图表和汇报。
+- **应用开发 · 3 项** 涵盖功能开发、故障定位和发布。
+- **通用方法 · 2 项** 用于梳理方案和查找现有实现。
+- **GitHub 发布 · 1 项** 用于整理和审查待发布的仓库。
+
+已有安装可参阅[合并与迁移说明](docs/INSTALL.md#upgrading-an-existing-library)。
 
 _这是由社区维护的独立项目，与 OpenAI 无隶属或背书关系。_
 
@@ -102,7 +103,7 @@ $app-bug-forensics 从用户看到的现象、日志和请求链路追查这个�
 合格的结果应区分已观察到的证据和待验证假设，找到真正失败的边界，并留下针对性的
 回归检查。
 
-不必一次装完 21 项。将 `experiment-planner` 换成[目标目录](#按目标浏览)中的任意
+不必一次装完 17 项。将 `experiment-planner` 换成[目标目录](#按目标浏览)中的任意
 skill 名称即可；安装后会在下一轮对话中可用。在敏感环境中使用前，请检查目标
 目录中的 `SKILL.md`、`LICENSE`、依赖和来源。私有 fork 与命令行安装方式见
 [单项安装说明](docs/INSTALL.md#install-one-skill-with-codex)。
@@ -162,26 +163,23 @@ python scripts/install.py \
   完成官方、最小权限的飞书接入；只有用户拒绝、环境不兼容或接入仍失败时才降级为
   Markdown。
 - **论文投稿前**：
-  `paper-writing` 按需完成章节写作、局部润色或全文一致性检查。
+  `paper-core-sections` 按需完成章节写作、局部润色或全文一致性检查。
   需要独立评估接收风险时，再使用 `paper-review-panel`。
 - **收到正式 reviews 后**：
   由 `rebuttal-response-skills` 接手，逐条映射意见、证据和 reviewer-specific
   回复，不与投稿前评审混在一起。
 - **方法图、表格和组会分享**：
-  `paper-framework-figure-studio-pro` &rarr; `paper-visual-craft` &rarr;
-  `paper-share-html`，先规划视觉叙事，再完善证据表达和演示页面。需要可编辑的
-  PPT 报告时用 `paper-ppt`，它按分步页呈现内容，并为每页写好讲稿和用时。要画出 teaser 或方法总览图并放进论文时，
-  用 `paper-schematics`，默认画成可编辑的 PPT，也支持 TikZ。
+  `paper-schematics` 可以只在对话里规划，也可以绘制可编辑的 PPT 或 TikZ 图。
+  `paper-visual-craft` 负责数据图和表格。做汇报时，`paper-share-html` 生成网页演示，
+  `paper-ppt` 生成带计时讲稿的可编辑幻灯片。
 - **应用开发或开源发布**：
   `app-feature-craft` &rarr; `app-bug-forensics` &rarr;
   `app-release-readiness`，完成开发、定位根因，并核验真正发布出去的产物。
-- **仓库发布或 Codex 恢复**：
-  `github-project-release` 用于发布前的仓库审计；`codex-session-restore` 则专门处理
-  切换服务商后 Codex Desktop 会话缺失的问题。
+- **发布仓库** 时，`github-project-release` 负责整理和审查发布内容，并在授权范围内推送。
 
 ## 按目标浏览
 
-下面提供 21 个 skills 的中文导航。英文 README 中的技能表和
+下面提供 17 个 skills 的中文导航。英文 README 中的技能表和
 [完整目录](docs/SKILL_CATALOG.md)由 [`skills.json`](skills.json) 自动生成，
 其中包含完整依赖、示例 prompt、许可证以及固定的上游 revision。
 
@@ -192,22 +190,18 @@ python scripts/install.py \
 | 搜索论文并核验主张与引用 | [`research-evidence`](skills/research-evidence) |
 | 深读近期论文、按需引导接入飞书并发布阅读报告 | [`feishu-paper-reading`](skills/feishu-paper-reading) |
 | 把研究想法变成可证伪实验矩阵 | [`experiment-planner`](skills/experiment-planner) |
-| 论文各章节写作、局部润色与全文一致性检查 | [`paper-writing`](skills/paper-writing) |
+| 论文各章节写作、局部润色与全文一致性检查 | [`paper-core-sections`](skills/paper-core-sections) |
 | 投稿前独立模拟顶会评审并评估接收风险 | [`paper-review-panel`](skills/paper-review-panel) |
 | 收到正式 reviews 后组织证据、起草回复并执行盲审 | [`rebuttal-response-skills`](skills/rebuttal-response-skills) |
-| 规划论文方法、架构和流程总览图 | [`paper-framework-figure-studio-pro`](skills/paper-framework-figure-studio-pro) |
-| 设计并验证论文图表 | [`paper-visual-craft`](skills/paper-visual-craft) |
-| 画论文 teaser、方法总览图和示意图（默认可编辑 PPT，也支持 TikZ），按印刷尺寸审查并独立评审 | [`paper-schematics`](skills/paper-schematics) |
+| 设计并核验数据图、结果网格和表格 | [`paper-visual-craft`](skills/paper-visual-craft) |
+| 规划或绘制论文示意图，支持可编辑 PPT 和 TikZ | [`paper-schematics`](skills/paper-schematics) |
 | 制作表格清晰、可按演讲节奏呈现的论文分享 HTML | [`paper-share-html`](skills/paper-share-html) |
 | 把论文做成可编辑的 PPT 报告：讲解逻辑清楚、每个子图都讲到、分步页与计时讲稿 | [`paper-ppt`](skills/paper-ppt) |
 | 绘制基金技术路线图或答辩 PPT，交付可编辑的 Draw.io 和 PowerPoint 并检查中文溢出 | [`pptgen-drawio`](skills/pptgen-drawio) |
 | 把产品需求做成可交付功能 | [`app-feature-craft`](skills/app-feature-craft) |
 | 从现象和日志定位应用问题 | [`app-bug-forensics`](skills/app-bug-forensics) |
 | 测试、打包并核验应用发布 | [`app-release-readiness`](skills/app-release-readiness) |
-| 改进界面、交互和无障碍质量 | [`ui-ux-pro-max`](skills/ui-ux-pro-max) |
-| 构建有明确设计语言的前端与作品集 | [`design-taste-frontend`](skills/design-taste-frontend) |
 | 审计并发布干净的 GitHub 项目仓库 | [`github-project-release`](skills/github-project-release) |
-| 诊断并恢复 Codex Desktop 会话 | [`codex-session-restore`](skills/codex-session-restore) |
 
 来源处理和版权归属统一记录在 [NOTICE.md](NOTICE.md)。
 

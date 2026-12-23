@@ -1,6 +1,6 @@
 ---
 name: experiment-planner
-description: Use when exploring, continuing, or accepting a deep-learning or computer-science research idea. Converts claims into pilot-first experiment matrices covering diagnostics, failure analysis, authorized execution, evaluation, and paper-story viability.
+description: Plan or interpret a research experiment, define a pilot, continue approved work, or compare results to a frozen protocol. Use for research design and execution decisions.
 license: MIT
 ---
 
@@ -19,122 +19,72 @@ rebuttal, figure, evidence, or GitHub release skills.
 - Default domain: general deep learning and computer science research. Adapt to
   collaborative perception, 3D perception, or autonomous driving only when the
   task context calls for it.
-- For discussion-only planning, keep output in chat unless the user asks for a
-  saved artifact. When the user asks to implement or run experiments in a
-  repository, persist the pre-run result contract: update the paper's final
-  LaTeX tables when a manuscript is in scope; otherwise update the existing
-  experiment-planning document or create `experiment-plan.md` at the repository
-  root.
+- Keep discussion in chat unless the user requests a saved artifact. For execution, use
+  the existing contract and update only authorized records. Create a plan file only on
+  request. Edit manuscript tables only when the task includes them.
 - Do not launch long experiments, deploy GPU jobs, modify code, or retry failed
   runs unless the user explicitly asks for execution or a still-valid approval
   covers the ordinary continuation. A bounded same-config recovery stays
   within that approval; do not silently expand its scope.
-- Do not replace `paper-writing`,
+- Do not replace `paper-core-sections`,
   `paper-review-panel`, `rebuttal-response-skills`, `paper-visual-craft`, or
   `github-project-release`; hand off to them only after the research plan or
   results are ready.
 - Treat external projects as references, not installed dependencies. Read
   `references/source-map.md` before discussing provenance or upgrading this
   skill from upstream sources.
-- During approved execution, a still-valid earlier user authorization covers
-  ordinary implementation, local bug fixes, queueing in-scope runs, and
-  evaluation. It does not authorize a new experiment family, dataset, seed
-  policy, or paper-only TODO; those remain explicit opt-ins.
 
 ## Entry Modes
 
 Choose the mode that matches the current request:
 
 - **Exploration**: turn a new research direction into a falsifiable claim. Use
-  the complete matrix for a substantial new study; a small pilot can use the
+  applicable matrix fields for a substantial new study; a small pilot can use the
   minimal question/comparison/protocol-plus-budget/endpoint/decision contract.
 - **Approved execution**: continue within the frozen contract and the scope of
   a still-valid user authorization. Do not silently expand the experiment
   family, dataset, seed policy, or resource budget.
 - **Acceptance**: compare observed artifacts with the frozen contract and record
-  whether the relevant gate passes, fails, or is inconclusive.
+  the measured results and the status of any agreed acceptance criteria.
 
-For a continuation, load the latest plan, results, and pass receipt when
-available.
+For a continuation, consult the relevant plan, results and receipt when available.
 Reuse still-valid decisions about the claim, baseline, metrics, budget, seed,
 and protocol. Do not restart the initial grill, literature pass, or full matrix
 unless a material change or unresolved blocker makes it necessary; ask only
 questions that affect the next decision.
 
-## Default Workflow
+## Decisions by task
 
-1. **Grill consensus**: for a substantial new exploration, use `$grill-me`
-   style interaction to clarify problem, motivation, proposed claim,
-   baseline/control, compute budget, success criteria, and unacceptable
-   shortcuts. For a small pilot, record only the minimal contract. For a
-   continuation, reuse the settled contract and ask only changed or blocking
-   questions.
-2. **Literature inspiration**: for a substantial new exploration or a changed
-   novelty claim, use `$research-evidence` for related papers, novelty risk,
-   prior experiment patterns, and unsupported claims. Use `$search-first` when
-   the task may need existing code, datasets, tools, or implementations. A
-   small pilot may defer this pass when it does not change the decision. Reuse
-   prior literature decisions when the claim and scope are unchanged.
-3. **Story viability check**: decide whether the idea can support a clean paper
-   story: important problem, credible gap, specific method difference, feasible
-   validation, and claims that will not outrun the evidence.
-4. **Claim freeze**: freeze the smallest verifiable claim before planning runs.
-   Avoid changing the story repeatedly while experiments are running.
-5. **Contract freeze**: before scheduling a substantial study or full runs,
-   define the final main-result, ablation, and necessary diagnostic tables. For
-   every metric, record its plain-language definition, unit, direction,
-   aggregation, and any delta reference. For a small pilot, freeze only the
-   endpoint, comparison, protocol-plus-budget, and decision gate. Use the
-   in-scope project's explicit missing-value schema and do not write claims
-   from placeholder cells.
-6. **Idea validation first**: design the smallest pilot/smoke/sanity experiment
-   that can falsify or support the core hypothesis. If multiple GPUs are idle,
-   parallelize only independent exploration runs with clear ownership.
-7. **Minimum sufficient matrix**: only after the pilot passes, add the main
-   result and claim-critical ablations. Add robustness, diagnostics, efficiency,
-   qualitative results, or failure analysis only when they support a paper
-   claim or answer a credible reviewer question; do not add them for symmetry.
-8. **Subagent coordination**: keep the main session responsible for planning,
-   task decomposition, and final result acceptance. Use `explorer` for read-only
-   repo/config/protocol investigation. Use `worker` for implementation with
-   explicit file or module ownership. Do not manually override subagent model or
-   reasoning settings unless the user explicitly requests it.
-9. **Impact-based validation**: prioritize checks by their ability to block the
-   next decision or invalidate the claim. Reuse a passing check or receipt when
-   code, data, configuration, protocol, relevant environment, and dependencies
-   are unchanged. Run the smallest useful CPU/configuration smoke check, then
-   proceed to a feasible authorized GPU pilot; do not add endless CPU gates
-   before that pilot. Do not use hashes or hash parity as routine acceptance
-   checks.
-10. **Run discipline**: test that the command starts and produces plausible
-    small outputs; remove test data after smoke checks; launch the full run only
-    after the relevant sanity gate passes; inspect early samples, logs, and
-    artifacts; stop continuous monitoring once the run is confirmed healthy
-    unless the user asks otherwise. Record a compact reusable pass receipt with
-    the scope, checks/evidence, decision, and next action; add a command/run
-    reference or exception only when needed for interpretation or recovery.
-11. **Acceptance discipline**: freeze the acceptance rule, metric, comparison,
-    and claim boundary before inspecting the outcome. Never weaken a gate,
-    switch the primary metric, or redefine the baseline after seeing a result.
-    A diagnostic gate tests a bug, confound, or mechanism; it is not by itself
-    the whole scientific verdict.
-12. **Explicit-only expansion policy**: record one fixed seed and keep compared
-    runs under the same evaluation and checkpoint-selection policy. Use one
-    training run by default. New experiment families, datasets, multi-seed or
-    repeated-seed policies, or other auxiliary runs require explicit opt-in.
-    An earlier authorization covers ordinary implementation, local bug fixes,
-    queueing in-scope runs, and evaluation only. A paper TODO, idle GPU, small
-    margin, low cost, reviewer expectation, or venue norm is not authorization.
-    Keep the resource and time budget honest; mention unrun options only as
-    limitations or explicitly opt-in follow-ups.
-13. **Default decisions**: ask only questions whose answers materially change
-    the plan. If a non-critical choice goes unanswered, use the recommended
-    default and record it as an assumption.
+- For an idea, explain the hypothesis, plausible alternatives and what would distinguish them.
+  Keep exploration open until a method or protocol is needed. Use `grill-me` for a requested
+  interview. Resolve material unknowns from authorized records first.
+- For a new design, choose the smallest informative comparison. Check novelty against
+  permitted primary sources when needed. Reuse existing tools and prior evidence.
+  Specify the baseline, data, metric units, direction, aggregation, budget, checkpoint
+  policy and intended interpretation before looking at results. Distinguish a scientific
+  endpoint from a technical check. Adopt only thresholds the approved study requires.
+- Default to a single fixed seed. Propose, queue or run additional seeds, repeated seeds,
+  new datasets or auxiliary experiments only on explicit request for that scope.
+  Keep unrequested work out of the matrix and queue, even when capacity is idle.
+- For approved execution, reuse applicable checks. For a new or changed execution path,
+  verify the affected boundary with a targeted check when useful and allowed. Respect a
+  direct formal-run instruction. A separate smoke run is optional unless the contract
+  requires it. Inspect the launch and the earliest meaningful evidence of progress.
+- Respect the assigned operator, GPU and budget. Check existing queues and peak headroom.
+  Prefer resumable work and bounded recovery. New long runners should emit machine-readable
+  stage, completed/total, elapsed time, throughput, ETA and recovery location. Use ETA and
+  progress to choose monitoring intervals. Respect requests to stop monitoring.
+- For acceptance, reconcile coverage, evaluator, primary metrics and logs with the contract.
+  A new checkpoint alone needs completion and anomaly checks on a validated path. Investigate
+  changed semantics or discrepancies. Record compact evidence in the existing task record.
+  Keep partial, complete, evaluated and accepted states distinct.
+- Delegate only when the workflow or a user request calls for it. Keep ownership and write
+  boundaries explicit, preserve concurrent work and leave model selection to the runtime
+  unless the user specifies it. The lead integrates results.
 
 ## Validation and Failure Taxonomy
 
-Name the relevant gate before running it and do not treat all failures as the
-same:
+Classify the evidence before changing course.
 
 - **Engineering failure**: the command, data path, configuration, checkpoint,
   or artifact contract is broken. Repair the implementation or protocol before
@@ -159,34 +109,9 @@ evidence, and remaining uncertainty explicit.
 
 ## Output Contract
 
-Default to a concise in-chat experiment matrix. Before producing a matrix, read
-`references/experiment-matrix.md`. The full 19-field matrix is for a substantial
-new study. A small new pilot needs only the minimal
-question/comparison/protocol-plus-budget/endpoint/decision contract. For a
-continuation, return only changed fields, the next decision, or a compact pass
-receipt, and reference unchanged fields from the existing plan.
-
-The substantial-study matrix must include:
-
-- `research question`
-- `core hypothesis`
-- `paper claim`
-- `storyline`
-- `literature inspiration`
-- `baseline/control`
-- `table contract`
-- `metric definitions`
-- `idea validation experiment`
-- `expected signal`
-- `failure modes`
-- `diagnostic checks`
-- `follow-up experiments`
-- `subagent/task ownership`
-- `compute/resource assumptions`
-- `seed policy`
-- `success gate`
-- `claim gate`
-- `next action`
+For a substantial study, select relevant fields from [the experiment matrix](references/experiment-matrix.md).
+For a small pilot, state the question, comparison, protocol, budget, endpoint and next decision.
+For a continuation, report only the change, evidence and next decision. Use the user's format.
 
 Use the in-scope project's explicit missing-value schema. If none is defined,
 use `TBD (pending)`, `N/A (inapplicable)`, or `unknown (needs user input)` as
@@ -195,18 +120,10 @@ executable, but do not perform execution inside this skill unless the user asks
 for implementation or running commands, or a still-valid prior authorization
 already covers the ordinary continuation.
 
-## Handoff Rules
+## Related skills
 
-- Use `$research-evidence` before making novelty, citation, or literature
-  coverage claims.
-- Use `$search-first` before proposing new implementation utilities, pipelines,
-  tool integrations, or dataset-processing code.
-- Use writing skills only after the experiment story is stable enough to draft
-  a paper section, rebuttal, review, table, or figure.
-- For code work, assign `worker` tasks with disjoint write scopes and remind the
-  worker not to revert others' changes.
-- For investigation, assign `explorer` tasks that are specific, read-only, and
-  non-overlapping with the main session's current work.
+Use `research-evidence` for a needed literature audit and `search-first` for a genuinely
+new tool or integration when available. Keep a local fix local.
 
 ## Failure Modes To Catch
 
@@ -215,7 +132,7 @@ already covers the ordinary continuation.
   or analysis difference.
 - The baseline/control is missing, unfair, or weaker than the claim requires.
 - The pilot experiment cannot distinguish mechanism from implementation noise.
-- The plan jumps to full benchmark runs before smoke and sanity checks pass.
+- A run bypasses a check that the approved protocol requires.
 - The story changes after seeing results without recording a clear reason.
 - A continuation reopens settled decisions or asks for the entire initial
   matrix without a material change.

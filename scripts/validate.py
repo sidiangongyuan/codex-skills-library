@@ -43,15 +43,14 @@ REQUIRED_FIELDS = {
     "notice_path",
 }
 KNOWN_PINS = {
-    "design-taste-frontend": "e988add20dab0fa97d7a76781c48961c8184288e",
+    "paper-core-sections": "b9eff99a2130bea960ef1050eacf9f40cb792dd4",
     "grill-me": "62f43a18177be6ec82da242e59ffbc490a4c22ea",
     "pptgen-drawio": "f6d2d5233e1f4fa2d5fbedbcf16360e39fc63dd6",
     "search-first": "99baa8250096f2d295583572399a5c9aba2ce312",
-    "ui-ux-pro-max": "232f201dfa3ec3d74af5dff80ec61eb8144c7507",
     "rebuttal-response-skills": "e5132630e26e26e24d256a149b85f17b0cc6dcac",
-    "paper-framework-figure-studio-pro": "426d74b18852aaf8e4307997ff47b8c3b6089f14",
 }
 UPSTREAM_LICENSES = {
+    "paper-core-sections": "MIT AND CC-BY-4.0",
     "pptgen-drawio": "Apache-2.0",
 }
 PUBLIC_WORDING_PATTERNS = {

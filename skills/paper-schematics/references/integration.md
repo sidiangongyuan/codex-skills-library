@@ -30,7 +30,7 @@
 ## 2. Caption
 
 - Takeaway first (usually the claim sentence), then each panel, then how to read the
-  encodings. When `$paper-writing` or `$paper-visual-craft` is installed, their caption
+  encodings. When `$paper-core-sections` or `$paper-visual-craft` is installed, their caption
   guidance applies as well.
 - Describe exactly what is drawn: every glyph, colour and line type the reader needs, and the
   operating points or numbers shown. Use the text's names and symbols.
@@ -48,8 +48,8 @@
 
 1. Compile the paper (e.g. `latexmk -pdf`); confirm no new overfull boxes or undefined
    references.
-2. Render the page with the figure at 150-200 dpi and look at it at print scale; this is
-   reviewer pass 3.
+2. Render the page with the figure at 150-200 dpi and look at it at print scale.
+   Include it in the same review if the brief allows.
 3. Confirm the page count and where the main text ends (e.g. with `pdftotext -layout`). A
    one-line growth of a full-width caption moves two column lines and can push the last line
    of the main text to the next page.

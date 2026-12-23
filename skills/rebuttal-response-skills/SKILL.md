@@ -1,6 +1,6 @@
 ---
 name: rebuttal-response-skills
-description: Use when planning, drafting, revising, compressing, or auditing conference rebuttals and author responses in OpenReview Markdown or PDF. Supports exact reviewer mapping, evidence and experiment integration, guided risk decisions, venue-format validation, and blind reviewer/AC audits.
+description: Draft or audit official reviewer and AC responses, including evidence mapping, length limits and blind checks. Use after reviews arrive.
 license: MIT
 ---
 
@@ -46,9 +46,8 @@ running a blind audit, or performing final format verification.
 2. Read the submitted paper and supplement as the reviewer saw them. Prefer the
    submitted PDF for claims and values; use source files to locate content only
    when their submitted status is verified.
-3. For rebuttal-only work, treat the submission as immutable evidence. Record
-   its hash or version before work and verify it is unchanged at the end. Edit
-   it only under a separate explicit request.
+3. Keep the submission immutable. Use the supplied version or existing record to identify it.
+   Only generate a content hash on explicit request or for a mandatory external protocol.
 4. Determine the official response mode, per-response or shared limit,
    anonymity rules, Markdown/LaTeX support, and link or attachment policy.
    Verify current official instructions when the venue is known and the user
@@ -216,10 +215,10 @@ standalone meta response only when the platform provides an appropriate entry.
 
 ## Run a Blind Reviewer and AC Audit
 
-For a high-stakes final response, use fresh subagents when available. If fresh
-agents are unavailable, run separate paper-only and response-aware self-audit
-passes using the same input isolation, and state internally that independence
-was not achieved.
+Use the complete panel below when the user or agreed protocol calls for a final blind
+audit. Handle ordinary revisions and a single reviewer follow-up locally. Keep inputs,
+identities, outputs and timing separate as requested. A self-check cannot establish
+independence. If fresh readers are unavailable, report the missing review explicitly.
 
 1. **Paper-only phase:** Give each reviewer agent only the submitted paper,
    supplement, venue scoring scale, and public rules. Ask for an independent

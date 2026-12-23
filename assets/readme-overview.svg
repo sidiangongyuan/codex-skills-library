@@ -104,7 +104,7 @@
   <line class="divider" x1="48" y1="266" x2="1232" y2="266"/>
 
   <g transform="translate(48 298)">
-    <text class="sans eyebrow green" x="0" y="0">RESEARCH + PAPERS · 9</text>
+    <text class="sans eyebrow green" x="0" y="0">RESEARCH + PAPERS · 11</text>
     <text class="sans group-title text" x="0" y="37">Idea &#8594; evidence</text>
     <text class="sans small muted" x="0" y="65">Experiments, papers, reviews, figures</text>
   </g>
@@ -112,7 +112,7 @@
   <line class="divider" x1="340" y1="292" x2="340" y2="382"/>
 
   <g transform="translate(372 298)">
-    <text class="sans eyebrow blue" x="0" y="0">APPS + UI · 4</text>
+    <text class="sans eyebrow blue" x="0" y="0">APPS · 3</text>
     <text class="sans group-title text" x="0" y="37">Feature &#8594; tested build</text>
     <text class="sans small muted" x="0" y="65">Design, implementation, debugging,</text>
     <text class="sans small muted" x="0" y="84">and packaging</text>
@@ -130,10 +130,10 @@
   <line class="divider" x1="964" y1="292" x2="964" y2="382"/>
 
   <g transform="translate(996 298)">
-    <text class="sans eyebrow amber" x="0" y="0">GITHUB + CODEX · 2</text>
-    <text class="sans group-title text" x="0" y="37">Publish or recover</text>
+    <text class="sans eyebrow amber" x="0" y="0">GITHUB · 1</text>
+    <text class="sans group-title text" x="0" y="37">Prepare a release</text>
     <text class="sans small muted" x="0" y="65">Repository audits and</text>
-    <text class="sans small muted" x="0" y="84">session recovery</text>
+    <text class="sans small muted" x="0" y="84">publication checks</text>
   </g>
 
   <rect class="soft" x="48" y="420" width="1184" height="56" rx="8"/>

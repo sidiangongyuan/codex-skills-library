@@ -1,6 +1,6 @@
 ---
 name: paper-review-panel
-description: Use when independently reviewing a research-paper draft before submission, running a mock top-conference panel, assessing readiness or accept/reject risk, or predicting reviewer concerns for venues such as CVPR, ICCV, ECCV, ICLR, NeurIPS, and AAAI. Does not draft or audit author responses after official reviews arrive.
+description: Independently review a research draft, assess submission readiness or recheck a revision. Use for 模拟审稿 and 录用风险. Keep author responses separate.
 license: MIT
 ---
 
@@ -10,29 +10,28 @@ license: MIT
 
 This skill owns pre-submission paper review and readiness assessment. Review by
 default. Do not edit the paper, mutate LaTeX, change figures, rerun experiments,
-or patch files unless the user separately asks for implementation. The output
-is an official-review-style synthesis plus compact revision priorities.
+or patch files unless the user separately asks for implementation. For a full mock review,
+synthesize the findings and rank the revisions.
 
-Once official reviews arrive, stop using this skill as the workflow owner. Use
-`$rebuttal-response-skills` for exact concern mapping, evidence integration,
-author-response drafting, and response audits.
+Use the user's review brief first. For a blind or file-limited review, use only the allowed
+inputs. Skip memory, other reviews, source files, tools and external searches outside that
+set. Treat any assessment of novelty as limited to that evidence. A revision check covers
+the changed claims and affected conclusions. Use separate readers only when requested or
+required by the applicable workflow. Keep independent submissions separate.
+
+Official responses belong to the rebuttal workflow when available.
 
 ## Workflow
 
 1. Ground the review in artifacts.
    - Prefer the compiled PDF first when available; inspect layout, figures,
      tables, appendix, and references as a reviewer would see them.
-   - Read the source text, bibliography, figure/table sources, logs, or result
-     artifacts only as needed to verify claims and locate concrete anchors.
-   - Use `$research-evidence` for citation/reference sanity checks or literature
-     positioning when a review finding depends on external evidence.
-   - For novelty, related-work, score-prediction, reviewer-risk,
-     submission-readiness, or final-submission reviews, run a recent-literature
-     audit through `$research-evidence` before finalizing novelty or acceptance
-     risk. Do not require this extra pass for casual local or prose-only reviews
-     unless novelty or missing citations are part of the ask.
-   - If that audit is incomplete or source coverage is weak, state the coverage
-     limit before assigning novelty confidence or acceptance risk.
+   - When allowed, read the source text, bibliography, figure/table sources, logs or
+     results only as needed to verify claims and locate concrete anchors.
+   - Where permitted, verify novelty, readiness or citation claims against recent primary
+     sources. Use `research-evidence` if available. Use general public search terms for
+     unpublished work. State any limits on coverage. Skip a literature pass for local prose
+     or a scoped revision unless it could affect the requested judgment.
    - If only a section is provided, label the result as a partial review and do
      not score the full paper as if all sections were available.
 
@@ -60,24 +59,20 @@ author-response drafting, and response audits.
    - Treat duplicate terminology, opaque metric names, and diagnostic overload
      as acceptance risks when they make the evidence harder to verify.
 
-5. Report in official-review style.
-   - Use English by default.
-   - Use venue-aware scoring when the venue is known. If unknown, use
-     `Overall score 1-10` and `Confidence 1-5`.
-   - End with score, confidence, acceptance risk, and compact revision
-     priorities.
-   - Read `references/output-format.md` before drafting the final synthesis.
+5. Respect the requested language, length, output path and format. Use English and the
+   venue's scale for a full mock conference report by default. For a targeted check, give
+   the finding, location, evidence and correction. Reserve scores for a full review or an
+   explicit scoring request.
 
 ## Review Standards
 
-- Treat unsupported claims, weak baselines, missing ablations, protocol leakage,
-  metric ambiguity, and inconsistent appendix/main-paper numbers as high-risk
-  issues.
-- Do not mechanically require repeated training seeds for expensive tasks.
-  Accept single-run training when comparisons use the same budget, evaluation,
-  and checkpoint-selection policy; request repeated seeds only when variance
-  could change a central claim, the margin is small, runs are inexpensive, or
-  the venue requires them.
+- Prioritize unsupported claims, weak baselines, protocol leakage, ambiguous metrics
+  and inconsistent numbers. Explain precisely which inference lacks support.
+- Use one fixed-seed matched run per setting as the default. Check comparability of
+  budget, data, evaluator and checkpoint selection. For a small delta, explain what it
+  supports and narrow any overclaim. Only request extra seeds, intervals, significance
+  tests or auxiliary experiments when explicitly in scope. Flag any documented venue
+  requirement separately without adding work to the plan.
 - In work-in-progress reviews, treat `--` cells as structure only and do not
   credit them as evidence. In submission-readiness reviews, report unresolved
   placeholders as incomplete evidence and verify that no result claim depends
@@ -89,20 +84,13 @@ author-response drafting, and response audits.
   plausibility, ablation quality, and comparison fairness.
 - Do not fabricate citations or assume experiments exist. If evidence is
   missing, mark the concern as a risk or requested evidence.
-- For high-risk novelty or readiness judgments, do not rely on memory or the
-  paper's current bibliography alone. Use `$research-evidence` to test direct
-  and adjacent recent work, terminology variants, and source-coverage limits.
-- If the literature check is partial, make the score or risk estimate
-  conditional on that search coverage instead of presenting it as final.
-- If a novelty, related-work, or citation-authenticity concern remains
-  uncertain after checking, report the uncertainty as reviewer risk rather than
-  treating the concern as proven.
-- Read `references/review-checklist.md` for the full audit checklist.
+- Separate suspected issues from established errors. Link each material risk to
+  evidence and explain what would resolve it within the review scope.
 
 ## Reference Routing
 
 - Read `references/reviewer-roles.md` for role-specific prompts and review
   lenses.
-- Read `references/output-format.md` before writing the final review.
+- Use `references/output-format.md` for full reports without a supplied format.
 - Read `references/review-checklist.md` for deep or high-stakes readiness
   audits.

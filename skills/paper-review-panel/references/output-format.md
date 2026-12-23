@@ -1,6 +1,6 @@
 # Output Format
 
-Write in English by default. Keep the result concise enough to guide revision,
+Use the requested language and format. Default to English for a full mock review. Keep the result concise enough to guide revision,
 but complete enough to resemble a real top-conference review.
 
 ## Default Synthesis Template

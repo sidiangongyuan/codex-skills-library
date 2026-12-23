@@ -1,6 +1,6 @@
 ---
 name: research-evidence
-description: Use when research writing, reviews, rebuttals, or related-work planning needs academic evidence. Searches literature, screens candidate papers, audits novelty and missing work, verifies DOI/BibTeX/reference metadata and citation authenticity, and checks whether sources support the stated claims.
+description: Find primary papers, assess novelty or verify claims, references, versions, DOI and BibTeX. Use for 文献检索、查重创新点、逐条核查引用.
 license: MIT
 ---
 
@@ -11,6 +11,10 @@ license: MIT
 Use this skill as the shared evidence layer for paper writing, related work, review, and rebuttal work. It does not replace domain judgment: it finds and checks evidence, then reports support level, gaps, and risks.
 
 ## Hard Boundaries
+
+- Follow the allowed source set. For a closed-material review, skip external retrieval.
+  For unpublished work, use generic search terms and keep unpublished inputs local.
+  Reuse verified evidence when the target claim and source version still match.
 
 - Use public metadata, open-access PDFs, and user-provided local PDFs only.
 - Do not use Sci-Hub or any route that bypasses access control.
@@ -51,8 +55,10 @@ benchmark claims, or whether a close paper conflicts with the current claim.
    phrasing.
 3. For high-stakes checks, cross-check at least two evidence routes: direct
    arXiv API or official venue metadata; local `reference/`, PDF, BibTeX, or
-   LaTeX sources; and the local `paper-search` wrapper as a smoke or secondary
-   check.
+   LaTeX sources when available; and the local `paper-search` wrapper as a
+   smoke or secondary check. If local sources are unavailable, state that limit
+   and use another official metadata route instead of treating the local route
+   as checked.
 4. Classify candidates after inspecting metadata and abstracts: direct
    competitor, claim limiter, table candidate, prose citation, background, or
    irrelevant.

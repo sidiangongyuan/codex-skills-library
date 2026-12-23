@@ -1,6 +1,6 @@
 interface:
   display_name: "Paper Schematics"
-  short_description: "Draw paper teasers and method overviews as editable PowerPoint or TikZ"
+  short_description: "Plan or draw editable paper diagrams and check print legibility"
   default_prompt: "Use $paper-schematics to draw this paper's method overview figure as an editable PowerPoint slide, audit it at print size, and fit it into the paper."
 
 policy:
